@@ -61,6 +61,15 @@ Plan one behavior through its required layers at a time:
 
 Finish this cycle before the next slice. Never batch all tests, then all implementation, then all cleanup. For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
 
+### Self-containment check
+
+After creating a plan or substantively editing it (skip for status-only `state.md` updates):
+
+1. Dispatch a fresh, read-only subagent with an explicitly set higher-capability model. Prompt contains only the plan directory path and the brief below — no other context.
+2. Brief: "Check whether the plan at `<path>` is self-contained: a fresh engineer could execute it without asking questions. Read `plan.md` and `state.md`; read-only verify referenced files/URLs exist and match. Report: (1) a full, concise summary of the plan; (2) a numbered list of problems, each with type (ambiguity, missing information, contradiction, stale reference, open question), plan location, and what is needed to resolve it. If none, state `No problems`."
+3. On problems: update the plan to resolve them; ask the user when a resolution needs their decision. Then re-run the check with a new subagent.
+4. Max 2 rounds. If problems remain, list them to the user and ask how to proceed.
+
 ### After plan creation/edit
 
 Do not jump to execution. Tell the user you are ready to implement.
