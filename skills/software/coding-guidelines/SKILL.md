@@ -42,6 +42,11 @@ Skip unconfirmed needs and say so. Otherwise, stop at the first option that work
 
 No `any`, casts, or non-null assertions. Use `unknown`, narrowing, and type guards.
 
+## Commits
+
+- Commit each verified slice or other coherent change as it’s completed.
+- For TDD, commit after the tests pass and any refactoring is verified.
+
 ## Finish
 
 Run tests, type-check, and lint. Report what changed, why, how to verify, and what was skipped and when to add it. No unrequested prose.
