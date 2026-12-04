@@ -5,5 +5,6 @@
 # Reinstall with: orca skills install --skill orca-cli --skill orchestration
 orca-cli
 orchestration
+pl-guidelines
 paseo
 paseo-*

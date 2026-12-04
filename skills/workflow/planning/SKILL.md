@@ -61,10 +61,15 @@ Plan one behavior through its required layers at a time:
 
 Finish this cycle before the next slice. Never batch all tests, then all implementation, then all cleanup. For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
 
-### After plan creation/edit
+### After successful plan creation/edit
 
-Do not jump to execution. Tell the user you are ready to implement.
+Do not jump to execution. Output:
+
+```plain
+Plan path: {asbolute/path/to/plan.md}
+Ready to implement.
+```
 
 ## Other
 
-Use the managing-plans skill before reading/creating/updating plans.
+Use the /managing-plans skill before reading/creating/updating plans.
