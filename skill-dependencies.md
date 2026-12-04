@@ -15,6 +15,7 @@ pi-subagents → council-mode
 
 council-mode
 find-tech-debt
+generate-pr-summary
 jsdocs
 manual-acceptance-tests
 mastery-teach
