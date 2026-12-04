@@ -1,0 +1,10 @@
+{
+  "worktree": {
+    "setup": "pnpm install"
+  },
+  "metadataGeneration": {
+    "commitMessage": {
+      "instructions": "Conventional commits, no scope."
+    }
+  }
+}
