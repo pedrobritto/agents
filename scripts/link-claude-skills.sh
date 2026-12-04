@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Claude Code does not read ~/.agents/skills, so symlink each skill into Claude's skills directory.
-# Skills already linked under any name (e.g. my-code-review -> code-review) are left alone.
+# Skills already linked under any name (e.g. code-review -> review-code) are left alone.
 # Broken links into ~/.agents/skills (deleted skills) are removed.
 
 set -euo pipefail

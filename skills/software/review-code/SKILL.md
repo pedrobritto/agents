@@ -1,5 +1,5 @@
 ---
-name: my-code-review
+name: review-code
 description: Independently review code changes against a written plan without editing files.
 ---
 

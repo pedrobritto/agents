@@ -1,17 +1,18 @@
 # Skill dependency tree
 
-Arrows point from an imported dependency to the skill/ref that imports it. Only explicit dependencies between skills and routing references are shown; every available skill is listed, including skills with no declared dependency.
+Arrows point from an imported dependency to the skill/ref that imports it. Only explicit dependencies between skills and instruction files are shown; every available skill is listed, including skills with no declared dependency.
 
 ```text
 managing-plans → planning → orchestrate-coding-session
-managing-plans → my-code-review → orchestrate-coding-session
+managing-plans → review-code → orchestrate-coding-session
+managing-plans → review-plan
+caveman → instructions/AGENTS.md
 managing-plans → orchestrate-coding-session
 orchestrate-coding-session → instruction-references/routing.md
 coding-guidelines → tdd
 orca-cli → orchestration
 pi-subagents → council-mode
 
-caveman
 council-mode
 find-tech-debt
 jsdocs
