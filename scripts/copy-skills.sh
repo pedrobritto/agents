@@ -2,7 +2,7 @@
 
 # Copies repo skills into ~/.agents/skills. Before copying, moves out every installed skill that is not
 # in the repo, not installed by the Skills CLI (non-local entries in ~/.agents/.skill-lock.json), and not
-# listed in skills-keep.txt. Moved skills go to ~/.agents/skills-removed/<timestamp>/.
+# matched by skills-keep.txt. Moved skills go to ~/.agents/skills-removed/<timestamp>/.
 
 set -euo pipefail
 
@@ -27,18 +27,23 @@ if [[ -f "$GLOBAL_LOCK" ]]; then
   ' "$GLOBAL_LOCK")"
 fi
 
-keep_skills=""
+keep_patterns=""
 if [[ -f "$KEEP_FILE" ]]; then
-  keep_skills="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$KEEP_FILE" | grep -v '^$' || true)"
+  keep_patterns="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' -e '/^$/d' "$KEEP_FILE")"
 fi
 
-allowed="$(printf '%s\n%s\n%s\n' "$(xargs -n1 basename <<<"$repo_skills")" "$cli_skills" "$keep_skills")"
+allowed="$(printf '%s\n%s\n' "$(xargs -n1 basename <<<"$repo_skills")" "$cli_skills")"
 
 for entry in "$TARGET_DIR"/*; do
   [[ -d "$entry" ]] || continue
 
   name="$(basename "$entry")"
-  grep -qxF "$name" <<<"$allowed" && continue
+  grep -qxF -- "$name" <<<"$allowed" && continue
+
+  while IFS= read -r pattern; do
+    # Unquoted on purpose. Bash matches the pattern against the skill name.
+    [[ "$name" == $pattern ]] && continue 2
+  done <<<"$keep_patterns"
 
   mkdir -p "$BACKUP_DIR"
   mv "$entry" "$BACKUP_DIR/"

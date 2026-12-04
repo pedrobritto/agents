@@ -49,7 +49,7 @@ Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.age
 
 - in this repository's `skills/`;
 - installed by the Skills CLI (a non-local entry in `~/.agents/.skill-lock.json`); or
-- listed in `skills-keep.txt` (one name per line, `#` comments), for skills installed by other tools.
+- matched by `skills-keep.txt`, with one skill name or Bash glob per line and optional `#` comments. Use `paseo` and `paseo-*` to keep the base skill and all prefixed skills.
 
 This cleans up renamed or deleted skills. An invalid global lockfile aborts before anything is moved. Delete old backups manually.
 
