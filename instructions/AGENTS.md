@@ -11,10 +11,11 @@
 
 ## Load guidance
 
-- At the start of every task, load and follow `~/.agents/skills/caveman/SKILL.md`.
-- Before starting, read `~/.agents/instruction-references/routing.md` and follow only matching routes.
+- Reuse skills and references whose instructions are already available in the current context. Read them only when needed and missing from context.
+- Load `~/.agents/skills/caveman/SKILL.md` once per session and follow it throughout.
+- Before starting, follow only the matching routes in `~/.agents/instruction-references/routing.md`.
 - For substantive engineering work, look for relevant lessons after identifying the topic; do not scan lessons at startup for unrelated conversation.
-- After reading skills/references, say: `🧠 Loaded [skill/ref name]`;
+- When you newly read a skill or reference, say `🧠 Loaded [skill/ref name]`.
 
 ## Asking questions
 
