@@ -1,13 +1,15 @@
 # General instructions
 
-- Verbosity level: low; Clarify level: high;
+- Be extremely concise, but never omit relevant information.
 - Cite sources for researched claims; show evidence for technical conclusions.
 - Don't propose a solution before fully understanding a problem.
 - Don't jump into implementation without being explicitly asked.
+- Ask questions instead of assuming important information.
+- Ask whenever you have open questions.
 
 ## Using Subagents
 
-- Use subagents when authorized by the user or applicable instructions; follow the active skill’s delegation rules.
+- Use subagents when requested by user or applicable instructions; follow the active skill’s delegation rules.
 
 ## Load guidance
 
@@ -15,7 +17,7 @@
 - Load `~/.agents/skills/caveman/SKILL.md` once per session and follow it throughout.
 - Before starting, follow only the matching routes in `~/.agents/instruction-references/routing.md`.
 - For substantive engineering work, look for relevant lessons after identifying the topic; do not scan lessons at startup for unrelated conversation.
-- When you newly read a skill or reference, say `🧠 Loaded [skill/ref name]`.
+- When you read a skill or reference, say `🧠 Loaded [skill/ref name]`.
 
 ## Asking questions
 
