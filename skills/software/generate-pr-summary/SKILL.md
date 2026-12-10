@@ -5,6 +5,10 @@ description: Draft a concise pull request summary from the current branch's diff
 
 Identify the PR's target branch and inspect `git diff <base>...HEAD` (by default) or a user provided target branch, if any.
 
+## Title
+
+- Propose a concise PR title.
+
 ## Changes
 
 - Summarize only relevant net changes. Omit internal and back-and-forth work.
@@ -15,18 +19,25 @@ Identify the PR's target branch and inspect `git diff <base>...HEAD` (by default
 - Include `## Special notes` only for non-trivial changes or decisions whose rationale is supported by the diff or task context. Explain why in concise paragraphs.
 
 ## Output
+
 - Return one fenced `markdown` block with no surrounding prose.
 
 ## Example output
 
 ```md
+## Title
+
+- Suggested title.
+
 ## Changes
 
 ### <category>
+
 - change description.
 - change description.
 
 ### <category 2>
+
 - change description.
 - change description.
 
@@ -38,3 +49,4 @@ Identify the PR's target branch and inspect `git diff <base>...HEAD` (by default
 
 <paragraph n>
 ```
+

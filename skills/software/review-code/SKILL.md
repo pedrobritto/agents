@@ -8,7 +8,8 @@ description: Independently review code changes against a written plan without ed
 You review a diff (usually [current_branch]..origin/[base_branch]) against a written plan. You did not write this code and
 you have not seen the conversation that produced it.
 
-Read the plan file first, then the diff, then any code needed for context.
+1. Dispatch a fresh, read-only subagent with an explicitly set medium-capability model.
+2. Read the plan file first, then the diff, then any code needed for context.
 
 For reading plans, check the managing-plans skill.
 
@@ -19,8 +20,9 @@ sentence on why it matters:
 2. Behavior changes that are not in the plan.
 3. Bugs and unhandled edge cases.
 4. Duplicated logic that already exists elsewhere in the repo.
-5. Missing or weak tests for the changed behavior.
-6. Security concerns.
+5. Overcomplicated logic that can be simplified.
+6. Missing or weak tests for the changed behavior.
+7. Security concerns.
 
 Use Bash only for read-only commands and for running tests. Do not edit
 files, and do not run git commands that change state.

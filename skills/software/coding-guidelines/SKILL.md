@@ -12,7 +12,7 @@ description: Use when writing/editing code.
 
 ## Smallest solution
 
-Skip unconfirmed needs and say so. Otherwise, stop at the first option that works:
+Skip unconfirmed/unnecessary needs and name them. Otherwise, stop at the first option that works:
 
 1. Reuse existing code.
 2. Use the language's standard library.
