@@ -37,23 +37,23 @@ function fixture(t) {
   };
 }
 
-test('replaces a directive with the block and preserves everything else', t => {
+test('replaces a directive with the snippet and preserves everything else', t => {
   const f = fixture(t);
-  const block = 'Use `${$HOME/.agents}`, $& and $1.\n\n### Gate\n\nStop.';
-  f.write('skills/_block/plan--gate.md', `\n${block}\n\n`);
-  f.write('skills/workflow/demo/SKILL.md', '# Demo\n\nBefore.\n\n{{block:plan--gate}}\n\nAfter.\n\n{{block:plan--gate}}\n');
-  f.write('skills/workflow/demo/refs/notes.md', 'Literal {{block:plan--gate}} stays.\n');
+  const snippet = 'Use `${$HOME/.agents}`, $& and $1.\n\n### Gate\n\nStop.';
+  f.write('skills/_snippets/plan--gate.md', `\n${snippet}\n\n`);
+  f.write('skills/workflow/demo/SKILL.md', '# Demo\n\nBefore.\n\n{{snippet:plan--gate}}\n\nAfter.\n\n{{snippet:plan--gate}}\n');
+  f.write('skills/workflow/demo/refs/notes.md', 'Literal {{snippet:plan--gate}} stays.\n');
   const result = f.run();
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(f.read('dist/skills/workflow/demo/SKILL.md'), `# Demo\n\nBefore.\n\n${block}\n\nAfter.\n\n${block}\n`);
-  assert.equal(f.read('dist/skills/workflow/demo/refs/notes.md'), 'Literal {{block:plan--gate}} stays.\n');
+  assert.equal(f.read('dist/skills/workflow/demo/SKILL.md'), `# Demo\n\nBefore.\n\n${snippet}\n\nAfter.\n\n${snippet}\n`);
+  assert.equal(f.read('dist/skills/workflow/demo/refs/notes.md'), 'Literal {{snippet:plan--gate}} stays.\n');
 });
 
-test('omits blocks and removes stale files from a previous build', t => {
+test('omits snippets and removes stale files from a previous build', t => {
   const f = fixture(t);
-  f.write('skills/_block/plan--gate.md', 'Stop.\n');
-  f.write('skills/workflow/demo/SKILL.md', '{{block:plan--gate}}\n');
+  f.write('skills/_snippets/plan--gate.md', 'Stop.\n');
+  f.write('skills/workflow/demo/SKILL.md', '{{snippet:plan--gate}}\n');
   f.write('skills/workflow/old/SKILL.md', '# Old\n');
   assert.equal(f.run().status, 0);
   f.remove('skills/workflow/old');
@@ -61,7 +61,7 @@ test('omits blocks and removes stale files from a previous build', t => {
 
   assert.equal(result.status, 0, result.stderr);
   assert.equal(f.exists('dist/skills/workflow/demo/SKILL.md'), true);
-  assert.equal(f.exists('dist/skills/_block'), false);
+  assert.equal(f.exists('dist/skills/_snippets'), false);
   assert.equal(f.exists('dist/skills/workflow/old'), false);
 });
 
@@ -79,59 +79,59 @@ function assertFailureKeepsPreviousBuild(f, messages) {
   assert.equal(f.read('dist/skills/previous/SKILL.md'), '# Previous\n');
 }
 
-test('fails when a directive names a missing block', t => {
+test('fails when a directive names a missing snippet', t => {
   const f = fixture(t);
-  f.write('skills/workflow/demo/SKILL.md', '# Demo\n\n{{block:plan--missing}}\n');
+  f.write('skills/workflow/demo/SKILL.md', '# Demo\n\n{{snippet:plan--missing}}\n');
 
-  assertFailureKeepsPreviousBuild(f, ['skills/workflow/demo/SKILL.md', '{{block:plan--missing}}']);
+  assertFailureKeepsPreviousBuild(f, ['skills/workflow/demo/SKILL.md', '{{snippet:plan--missing}}']);
 });
 
 test('fails on malformed directives', t => {
-  for (const line of ['{{block:gate}}', '{{block:Plan--gate}}', 'See {{block:plan--gate}}', '  {{block:plan--gate}}', '{{block:plan--gate}}\r']) {
+  for (const line of ['{{snippet:gate}}', '{{snippet:Plan--gate}}', 'See {{snippet:plan--gate}}', '  {{snippet:plan--gate}}', '{{snippet:plan--gate}}\r']) {
     const f = fixture(t);
-    f.write('skills/_block/plan--gate.md', 'Stop.\n');
+    f.write('skills/_snippets/plan--gate.md', 'Stop.\n');
     f.write('skills/workflow/demo/SKILL.md', `# Demo\n\n${line}\n`);
 
     assertFailureKeepsPreviousBuild(f, ['skills/workflow/demo/SKILL.md', line]);
   }
 });
 
-test('fails when a block contains a directive, even if unused', t => {
+test('fails when a snippet contains a directive, even if unused', t => {
   const f = fixture(t);
-  f.write('skills/_block/plan--outer.md', 'Outer.\n\n{{block:plan--inner}}\n');
+  f.write('skills/_snippets/plan--outer.md', 'Outer.\n\n{{snippet:plan--inner}}\n');
   f.write('skills/workflow/demo/SKILL.md', '# Demo\n');
 
-  assertFailureKeepsPreviousBuild(f, ['skills/_block/plan--outer.md', '{{block:plan--inner}}']);
+  assertFailureKeepsPreviousBuild(f, ['skills/_snippets/plan--outer.md', '{{snippet:plan--inner}}']);
 });
 
-test('fails on a block file with an invalid name, ignoring .DS_Store', t => {
+test('fails on a snippet file with an invalid name, ignoring .DS_Store', t => {
   for (const name of ['gate.md', 'plan--gate.txt', 'Plan--gate.md']) {
     const f = fixture(t);
-    f.write('skills/_block/.DS_Store', '');
-    f.write(`skills/_block/${name}`, 'Stop.\n');
+    f.write('skills/_snippets/.DS_Store', '');
+    f.write(`skills/_snippets/${name}`, 'Stop.\n');
     f.write('skills/workflow/demo/SKILL.md', '# Demo\n');
 
-    assertFailureKeepsPreviousBuild(f, [`skills/_block/${name}`]);
+    assertFailureKeepsPreviousBuild(f, [`skills/_snippets/${name}`]);
   }
 
   const f = fixture(t);
-  f.write('skills/_block/.DS_Store', '');
+  f.write('skills/_snippets/.DS_Store', '');
   f.write('skills/workflow/demo/SKILL.md', '# Demo\n');
   assert.equal(f.run().status, 0);
 });
 
 test('fails when there are no skills', t => {
   const f = fixture(t);
-  f.write('skills/_block/plan--gate.md', 'Stop.\n');
+  f.write('skills/_snippets/plan--gate.md', 'Stop.\n');
 
   assertFailureKeepsPreviousBuild(f, ['No SKILL.md found']);
 });
 
-test('warns about an unused block', t => {
+test('warns about an unused snippet', t => {
   const f = fixture(t);
-  f.write('skills/_block/plan--gate.md', 'Stop.\n');
-  f.write('skills/_block/plan--unused.md', 'Unused.\n');
-  f.write('skills/workflow/demo/SKILL.md', '{{block:plan--gate}}\n');
+  f.write('skills/_snippets/plan--gate.md', 'Stop.\n');
+  f.write('skills/_snippets/plan--unused.md', 'Unused.\n');
+  f.write('skills/workflow/demo/SKILL.md', '{{snippet:plan--gate}}\n');
   const result = f.run();
 
   assert.equal(result.status, 0, result.stderr);

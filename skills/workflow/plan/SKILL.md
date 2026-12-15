@@ -13,7 +13,7 @@ The plan should be extremely concise while retaining all relevant information.
 
 Before starting, check for an existing plan for this work (see [Managing plans](#managing-plans)). The user may end after this phase without a plan.
 
-{{block:plan--pre-plan}}
+{{snippet:plan--pre-plan}}
 
 ## Phase 2: Write Plan
 
@@ -67,4 +67,4 @@ Ready to implement.
 
 ## Managing plans
 
-{{block:plan--management}}
+{{snippet:plan--management}}

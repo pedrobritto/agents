@@ -48,10 +48,10 @@ function fixture(t) {
   };
 }
 
-test('deploys built skills without the block directory', t => {
+test('deploys built skills without the snippet directory', t => {
   const f = fixture(t);
-  f.writeSource('_block/plan--gate.md', 'Stop.\n');
-  f.writeSource('workflow/demo/SKILL.md', '# Demo\n\n{{block:plan--gate}}\n');
+  f.writeSource('_snippets/plan--gate.md', 'Stop.\n');
+  f.writeSource('workflow/demo/SKILL.md', '# Demo\n\n{{snippet:plan--gate}}\n');
   const result = f.run();
 
   assert.equal(result.status, 0, result.stderr);
@@ -72,7 +72,7 @@ function assertFailureLeavesInstalledSkills(f) {
 
 test('leaves installed skills untouched when the build fails', t => {
   const f = fixture(t);
-  f.writeSource('workflow/demo/SKILL.md', '{{block:plan--missing}}\n');
+  f.writeSource('workflow/demo/SKILL.md', '{{snippet:plan--missing}}\n');
 
   assertFailureLeavesInstalledSkills(f);
 });

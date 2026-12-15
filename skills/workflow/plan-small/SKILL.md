@@ -11,7 +11,7 @@ Plan a low-risk task in chat. Never write the plan to disk.
 
 ## Research and plan
 
-{{block:plan--pre-plan}}
+{{snippet:plan--pre-plan}}
 
 ### Override: the summary is the plan
 

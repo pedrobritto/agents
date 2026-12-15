@@ -2,34 +2,34 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const sourceDir = path.resolve(__dirname, '../skills');
-const blockDir = path.join(sourceDir, '_block');
+const snippetDir = path.join(sourceDir, '_snippets');
 const outputDir = path.resolve(__dirname, '../dist/skills');
-const directiveStart = '{{block:';
-const blockName = '([a-z0-9]+(?:-[a-z0-9]+)*--[a-z0-9]+(?:-[a-z0-9]+)*)';
-const directivePattern = new RegExp(`^\\{\\{block:${blockName}\\}\\}$`);
-const blockFilePattern = new RegExp(`^${blockName}\\.md$`);
+const directiveStart = '{{snippet:';
+const snippetName = '([a-z0-9]+(?:-[a-z0-9]+)*--[a-z0-9]+(?:-[a-z0-9]+)*)';
+const directivePattern = new RegExp(`^\\{\\{snippet:${snippetName}\\}\\}$`);
+const snippetFilePattern = new RegExp(`^${snippetName}\\.md$`);
 
-function readBlocks() {
-  const blocks = new Map();
-  if (!fs.existsSync(blockDir)) return blocks;
+function readSnippets() {
+  const snippets = new Map();
+  if (!fs.existsSync(snippetDir)) return snippets;
 
-  for (const file of fs.readdirSync(blockDir)) {
+  for (const file of fs.readdirSync(snippetDir)) {
     if (file === '.DS_Store') continue;
 
-    const name = file.match(blockFilePattern)?.[1];
-    if (!name) throw new Error(`Expected a <scope>--<name>.md block file: skills/_block/${file}`);
+    const name = file.match(snippetFilePattern)?.[1];
+    if (!name) throw new Error(`Expected a <scope>--<name>.md snippet file: skills/_snippets/${file}`);
 
-    const content = fs.readFileSync(path.join(blockDir, file), 'utf8').trim();
+    const content = fs.readFileSync(path.join(snippetDir, file), 'utf8').trim();
     const nested = content.split('\n').find(line => line.includes(directiveStart));
-    if (nested) throw new Error(`Directive not allowed in skills/_block/${file}: ${nested}`);
+    if (nested) throw new Error(`Directive not allowed in skills/_snippets/${file}: ${nested}`);
 
-    blocks.set(name, content);
+    snippets.set(name, content);
   }
 
-  return blocks;
+  return snippets;
 }
 
-function renderSkill(file, blocks, usedBlocks) {
+function renderSkill(file, snippets, usedSnippets) {
   const lines = fs.readFileSync(path.join(sourceDir, file), 'utf8').split('\n');
 
   return lines.map(line => {
@@ -40,31 +40,31 @@ function renderSkill(file, blocks, usedBlocks) {
       return line;
     }
 
-    if (!blocks.has(name)) throw new Error(`Missing block in skills/${file}: ${line}`);
+    if (!snippets.has(name)) throw new Error(`Missing snippet in skills/${file}: ${line}`);
 
-    usedBlocks.add(name);
-    return blocks.get(name);
+    usedSnippets.add(name);
+    return snippets.get(name);
   }).join('\n');
 }
 
 function buildSkills() {
-  const blocks = readBlocks();
-  const usedBlocks = new Set();
+  const snippets = readSnippets();
+  const usedSnippets = new Set();
   const rendered = fs.readdirSync(sourceDir, { recursive: true })
     .filter(file => path.basename(file) === 'SKILL.md')
-    .map(file => [file, renderSkill(file, blocks, usedBlocks)]);
+    .map(file => [file, renderSkill(file, snippets, usedSnippets)]);
 
   if (!rendered.length) throw new Error(`No SKILL.md found in ${sourceDir}`);
 
   fs.rmSync(outputDir, { recursive: true, force: true });
-  fs.cpSync(sourceDir, outputDir, { recursive: true, filter: source => source !== blockDir });
+  fs.cpSync(sourceDir, outputDir, { recursive: true, filter: source => source !== snippetDir });
 
   for (const [file, content] of rendered) {
     fs.writeFileSync(path.join(outputDir, file), content);
   }
 
-  for (const name of blocks.keys()) {
-    if (!usedBlocks.has(name)) console.warn(`Warning: unused block skills/_block/${name}.md`);
+  for (const name of snippets.keys()) {
+    if (!usedSnippets.has(name)) console.warn(`Warning: unused snippet skills/_snippets/${name}.md`);
   }
 
   console.log(`Built ${rendered.length} skills in ${outputDir}`);

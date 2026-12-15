@@ -53,14 +53,14 @@ Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.age
 
 This cleans up renamed or deleted skills. An invalid global lockfile aborts before anything is moved. Delete old backups manually.
 
-#### Blocks
+#### Snippets
 
-Blocks are Markdown files shared between skills. They live in `skills/_block/<scope>--<name>.md` and are inlined at build time, so deployed skills are self-contained and blocks are never deployed on their own.
+Snippets are Markdown files shared between skills. They live in `skills/_snippets/<scope>--<name>.md` and are inlined at build time, so deployed skills are self-contained and snippets are never deployed on their own.
 
-To use a block, put its directive alone on a line of a `SKILL.md`, with no surrounding whitespace:
+To use a snippet, put its directive alone on a line of a `SKILL.md`, with no surrounding whitespace:
 
 ```md
-{{block:plan--pre-plan}}
+{{snippet:plan--pre-plan}}
 ```
 
 Directives in supporting files are not replaced. To build without deploying:
@@ -69,29 +69,29 @@ Directives in supporting files are not replaced. To build without deploying:
 pnpm build:skills
 ```
 
-`dist/` is generated and ignored by Git; edit `skills/` instead. The build fails on missing blocks, malformed directives, directives inside blocks, and invalid block file names, and warns about unused blocks.
+`dist/` is generated and ignored by Git; edit `skills/` instead. The build fails on missing snippets, malformed directives, directives inside snippets, and invalid snippet file names, and warns about unused snippets.
 
-Block rules:
+Snippet rules:
 
-1. One job per block, with a stated result.
-2. A block does not know its users or what comes next; the skill owns the order.
-3. A block never includes another block.
-4. A skill may override a block explicitly, in text next to the directive.
-5. Extract a block only for a second use or a planned variant.
+1. One job per snippet, with a stated result.
+2. A snippet does not know its users or what comes next; the skill owns the order.
+3. A snippet never includes another snippet.
+4. A skill may override a snippet explicitly, in text next to the directive.
+5. Extract a snippet only for a second use or a planned variant.
 6. No frontmatter or title; subheadings start at `###`.
 
-#### Block or skill reference?
+#### Snippet or skill reference?
 
-Import a block when the text is part of the skill's own job. Reference a skill when handing off to a separate job. Use the first match:
+Import a snippet when the text is part of the skill's own job. Reference a skill when handing off to a separate job. Use the first match:
 
 1. Needed only sometimes, or run by another agent → **reference the skill**.
 2. Probably already loaded by another skill in the same session → **reference the skill**, to avoid repeating the text.
-3. Always needed, and shared by two or more skills → **import a block**.
+3. Always needed, and shared by two or more skills → **import a snippet**.
 4. Used by only one skill → **neither**; keep the text in that skill.
 
-If the text is always needed and also useful alone, make it a block with a thin skill wrapper, like `managing-plans`.
+If the text is always needed and also useful alone, make it a snippet with a thin skill wrapper, like `managing-plans`.
 
-A block is always present in the built skill, while a reference depends on the agent loading it. Prefer a block for rules that must not be missed.
+A snippet is always present in the built skill, while a reference depends on the agent loading it. Prefer a snippet for rules that must not be missed.
 
 Examples: `plan` imports `plan--pre-plan` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
 
@@ -132,4 +132,4 @@ Shared references and copied local skills always live under `~/.agents`, regardl
 pnpm test
 ```
 
-Tests cover building skills from blocks, deploying them, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.
+Tests cover building skills from snippets, deploying them, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.
