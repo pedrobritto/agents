@@ -8,6 +8,7 @@ Arrows point from an imported dependency to the skill/ref that imports it. Only 
 _block/plan--management → managing-plans
 _block/plan--management → plan → orchestrate-coding-session
 _block/plan--pre-plan → plan
+_block/plan--pre-plan → plan-small
 review-plan → plan
 managing-plans → review-code → orchestrate-coding-session
 managing-plans → review-plan
