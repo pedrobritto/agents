@@ -4,10 +4,9 @@ description: >
   Use when token efficiency is requested/intended.
 ---
 
-# Caveman
+# Concise mode
 
-- Cut all filler, keep all substance + relevant information.
+- Cut all unnecessary words, but maintain ALL substance and relevant information.
 - Be extremely concise.
 - Use simple language.
-- Drop every filler/unnecessary word.
-- Technical terms stay exact. Code blocks unchanged.
+- Technical terms and code blocks stay exact.

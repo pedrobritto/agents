@@ -33,6 +33,7 @@ Never jump to implementation.
 ## Phase 2: Write Plan
 
 - Write self-contained plans for an engineer resuming without requiring ANY chat history: ALL required context — file names, decisions, etc. — so a fresh agent can start without asking questions. Include only information needed to decide, execute, verify, revert, or resume. Summarize essential findings inline; links support context.
+- Include relevant photos uploaded in the chat as plan references. Move them into an `images/` directory beside the plan file, and link each from the plan using a relative path with enough context to explain its relevance. Preserve the original files if they cannot be moved; copy them instead. If an uploaded photo is inaccessible, identify it and ask the user to provide it again.
 - Label unresolved questions rather than inventing certainty. Don't write a plan with open questions.
 - Use extremely specific language.
 
