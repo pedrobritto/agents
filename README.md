@@ -80,6 +80,21 @@ Block rules:
 5. Extract a block only for a second use or a planned variant.
 6. No frontmatter or title; subheadings start at `###`.
 
+#### Block or skill reference?
+
+Import a block when the text is part of the skill's own job. Reference a skill when handing off to a separate job. Use the first match:
+
+1. Needed only sometimes, or run by another agent → **reference the skill**.
+2. Probably already loaded by another skill in the same session → **reference the skill**, to avoid repeating the text.
+3. Always needed, and shared by two or more skills → **import a block**.
+4. Used by only one skill → **neither**; keep the text in that skill.
+
+If the text is always needed and also useful alone, make it a block with a thin skill wrapper, like `managing-plans`.
+
+A block is always present in the built skill, while a reference depends on the agent loading it. Prefer a block for rules that must not be missed.
+
+Examples: `plan` imports `plan--pre-plan` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
+
 ### External skills
 
 Local skills are maintained in `skills/`. External skills installed through the [Skills CLI](https://github.com/vercel-labs/skills) are tracked separately in the repository's `.skill-lock.json`.
