@@ -43,7 +43,7 @@ Each command also updates the shared references. Deploying Claude instructions a
 pnpm copy:global:skills
 ```
 
-The script finds directories containing `SKILL.md` under `skills/` and copies each directory, including its supporting files, into `~/.agents/skills/`. Category directories such as `software/`, `workflow/`, and `learning/` are not included in the destination path.
+The script builds `skills/` into `dist/skills/`, finds directories containing `SKILL.md` there, and copies each directory, including its supporting files, into `~/.agents/skills/`. If the build fails or is empty, it stops without changing installed skills. Category directories such as `software/`, `workflow/`, and `learning/` are not included in the destination path.
 
 Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.agents/skills-removed/<timestamp>/` unless the skill is:
 
@@ -52,6 +52,33 @@ Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.age
 - matched by `skills-keep.txt`, with one skill name or Bash glob per line and optional `#` comments. Use `paseo` and `paseo-*` to keep the base skill and all prefixed skills.
 
 This cleans up renamed or deleted skills. An invalid global lockfile aborts before anything is moved. Delete old backups manually.
+
+#### Blocks
+
+Blocks are Markdown files shared between skills. They live in `skills/_block/<scope>--<name>.md` and are inlined at build time, so deployed skills are self-contained and blocks are never deployed on their own.
+
+To use a block, put its directive alone on a line of a `SKILL.md`, with no surrounding whitespace:
+
+```md
+{{block:plan--pre-plan}}
+```
+
+Directives in supporting files are not replaced. To build without deploying:
+
+```sh
+pnpm build:skills
+```
+
+`dist/` is generated and ignored by Git; edit `skills/` instead. The build fails on missing blocks, malformed directives, directives inside blocks, and invalid block file names, and warns about unused blocks.
+
+Block rules:
+
+1. One job per block, with a stated result.
+2. A block does not know its users or what comes next; the skill owns the order.
+3. A block never includes another block.
+4. A skill may override a block explicitly, in text next to the directive.
+5. Extract a block only for a second use or a planned variant.
+6. No frontmatter or title; subheadings start at `###`.
 
 ### External skills
 
@@ -90,4 +117,4 @@ Shared references and copied local skills always live under `~/.agents`, regardl
 pnpm test
 ```
 
-Tests use temporary home directories and a stubbed Skills CLI boundary; they do not install skills or change your global setup.
+Tests cover building skills from blocks, deploying them, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.
