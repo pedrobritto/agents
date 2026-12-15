@@ -2,8 +2,13 @@
 
 Arrows point from an imported dependency to the skill/ref that imports it. Only explicit dependencies between skills and instruction files are shown; every available skill is listed, including skills with no declared dependency.
 
+`_block/<name>` is a block from `skills/_block/`, inlined at build time.
+
 ```text
-managing-plans → planning → orchestrate-coding-session
+_block/plan--management → managing-plans
+_block/plan--management → plan → orchestrate-coding-session
+_block/plan--pre-plan → plan
+review-plan → plan
 managing-plans → review-code → orchestrate-coding-session
 managing-plans → review-plan
 caveman → instructions/AGENTS.md
