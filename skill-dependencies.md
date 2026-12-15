@@ -7,8 +7,8 @@ Arrows point from an imported dependency to the skill/ref that imports it. Only 
 ```text
 _snippets/plan--management → managing-plans
 _snippets/plan--management → plan → orchestrate-coding-session
-_snippets/plan--pre-plan → plan
-_snippets/plan--pre-plan → plan-small
+_snippets/plan--research-understand → plan
+_snippets/plan--research-understand → plan-small
 _snippets/git--branch-diff → code-simplify
 _snippets/git--branch-diff → find-tech-debt
 _snippets/git--branch-diff → generate-pr-summary

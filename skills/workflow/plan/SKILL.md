@@ -2,18 +2,17 @@
 name: plan
 description: Use when asked to pre-plan, plan, or read/write/update/resume implementation plans. For small, tiny, quick, minimal, or low-risk plans, use plan-small unless the user explicitly invokes plan.
 ---
-
 # Plan
 
 Two phases: **pre-plan** (understand the problem) → **plan** (write the implementation plan). Run both unless the user asks for only one. When resuming an existing plan, skip to the matching phase.
 
 The plan should be extremely concise while retaining all relevant information.
 
-## Phase 1: Understanding and Research
+## Phase 1: Research & Understand 
 
 Before starting, check for an existing plan for this work (see [Managing plans](#managing-plans)). The user may end after this phase without a plan.
 
-{{snippet:plan--pre-plan}}
+{{snippet:plan--research-understand}}
 
 ## Phase 2: Write Plan
 

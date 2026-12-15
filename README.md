@@ -60,7 +60,7 @@ Snippets are Markdown files shared between skills. They live in `skills/_snippet
 To use a snippet, put its directive alone on a line of a `SKILL.md`, with no surrounding whitespace:
 
 ```md
-{{snippet:plan--pre-plan}}
+{{snippet:plan--research-understand}}
 ```
 
 Directives in supporting files are not replaced. To build without deploying:
@@ -93,7 +93,7 @@ If the text is always needed and also useful alone, make it a snippet with a thi
 
 A snippet is always present in the built skill, while a reference depends on the agent loading it. Prefer a snippet for rules that must not be missed.
 
-Examples: `plan` imports `plan--pre-plan` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
+Examples: `plan` imports `plan--research-understand` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
 
 ### External skills
 

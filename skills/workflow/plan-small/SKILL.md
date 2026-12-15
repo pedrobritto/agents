@@ -7,11 +7,11 @@ description: Use when asked for a small, tiny, quick, or minimal plan, or when a
 
 Plan a low-risk task in chat. Never write the plan to disk.
 
-**Low-risk:** easy to revert, limited to a few files, no real design choices, and no data, security, or public API changes. Judge this from the request first. If research shows otherwise, say so, suggest the `plan` skill, and wait for the user's choice.
+**Low-risk:** easy to revert, limited to a few files, no real design choices, and no data, security, or public API changes. Judge risk from the request first. If research shows otherwise, say so, suggest the `plan` skill, and wait for the user's choice.
 
-## Research and plan
+## Research & Plan
 
-{{snippet:plan--pre-plan}}
+{{snippet:plan--research-understand}}
 
 ### Override: the summary is the plan
 
