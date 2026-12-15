@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 
-# Copies repo skills into ~/.agents/skills. Before copying, moves out every installed skill that is not
-# in the repo, not installed by the Skills CLI (non-local entries in ~/.agents/.skill-lock.json), and not
-# matched by skills-keep.txt. Moved skills go to ~/.agents/skills-removed/<timestamp>/.
+# Builds repo skills into dist/skills, then copies them into ~/.agents/skills. Before copying, moves out
+# every installed skill that is not in the repo, not installed by the Skills CLI (non-local entries in
+# ~/.agents/.skill-lock.json), and not matched by skills-keep.txt. Moved skills go to
+# ~/.agents/skills-removed/<timestamp>/.
 
 set -euo pipefail
 
-trap 'echo "❌ Error: failed to copy files" >&2' ERR
+trap 'echo "❌ Error: failed to build or copy skills" >&2' ERR
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET_DIR="$HOME/.agents/skills"
@@ -14,9 +15,16 @@ GLOBAL_LOCK="$HOME/.agents/.skill-lock.json"
 KEEP_FILE="$PROJECT_ROOT/skills-keep.txt"
 BACKUP_DIR="$HOME/.agents/skills-removed/$(date +%Y%m%d-%H%M%S)"
 
-mkdir -p "$TARGET_DIR"
+node "$PROJECT_ROOT/scripts/build-skills.cjs"
 
-repo_skills="$(find "$PROJECT_ROOT/skills" -type f -name 'SKILL.md' -exec dirname {} \; | sort)"
+repo_skills="$(find "$PROJECT_ROOT/dist/skills" -type f -name 'SKILL.md' -exec dirname {} \; | sort)"
+
+if [[ -z "$repo_skills" ]]; then
+  echo "❌ Error: no built skills found in $PROJECT_ROOT/dist/skills" >&2
+  exit 1
+fi
+
+mkdir -p "$TARGET_DIR"
 
 cli_skills=""
 if [[ -f "$GLOBAL_LOCK" ]]; then
