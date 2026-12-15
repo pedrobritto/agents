@@ -5,10 +5,16 @@ description: Independently review code changes against a written plan without ed
 
 # Code Review
 
-You review a diff (usually [current_branch]..origin/[base_branch]) against a written plan. You did not write this code and
+You review a diff against a written plan. You did not write this code and
 you have not seen the conversation that produced it.
 
-1. Dispatch a fresh, read-only subagent with an explicitly set medium-capability model.
+## Diff
+
+{{snippet:git--branch-diff}}
+
+## Review
+
+1. If you were dispatched as the reviewer, review directly; don't dispatch another agent. Otherwise, dispatch a fresh, read-only subagent as the reviewer, with an explicitly set medium-capability model.
 2. Read the plan file first, then the diff, then any code needed for context.
 
 For reading plans, check the managing-plans skill.

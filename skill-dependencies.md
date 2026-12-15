@@ -9,6 +9,12 @@ _snippets/plan--management → managing-plans
 _snippets/plan--management → plan → orchestrate-coding-session
 _snippets/plan--pre-plan → plan
 _snippets/plan--pre-plan → plan-small
+_snippets/git--branch-diff → code-simplify
+_snippets/git--branch-diff → find-tech-debt
+_snippets/git--branch-diff → generate-pr-summary
+_snippets/git--branch-diff → review-code
+_snippets/tdd--cycle → plan
+_snippets/tdd--cycle → tdd
 review-plan → plan
 managing-plans → review-code → orchestrate-coding-session
 managing-plans → review-plan
@@ -20,8 +26,6 @@ orca-cli → orchestration
 pi-subagents → council-mode
 
 council-mode
-find-tech-debt
-generate-pr-summary
 jsdocs
 manual-acceptance-tests
 mastery-teach

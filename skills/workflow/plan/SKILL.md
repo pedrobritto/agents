@@ -41,13 +41,11 @@ One step, one intention, one reviewable diff. Keep intermediate states usable; r
 
 ### Vertical-slice TDD
 
-Plan one behavior through its required layers at a time:
+Plan each slice as this cycle.
 
-1. **Red:** write a behavior test first; run it and confirm the expected failure.
-2. **Green:** implement only enough to pass; rerun the test.
-3. **Refactor:** polish structure and naming without changing behavior; keep tests green.
+{{snippet:tdd--cycle}}
 
-Finish this cycle before the next slice. Never batch all tests, then all implementation, then all cleanup. For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
+For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
 
 ### Gate
 
