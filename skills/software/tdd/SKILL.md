@@ -26,6 +26,6 @@ RIGHT: test1→impl1, test2→impl2, …
 
 ## 2. Run the cycle
 
-- Start with one end-to-end tracer bullet.
+- Start with one end-to-end tracer bullet: map the path through every layer, then build the thinnest version that really runs. Hardcoded data is fine. Keep it as production code; later cycles replace stubs, then add validation and error handling.
 - Green: don't anticipate future tests.
 - Refactor only when green; run tests after each step. Candidates: [refactoring.md](refactoring.md).

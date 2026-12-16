@@ -35,7 +35,7 @@ pnpm copy:pi:agents
 pnpm copy:claude:agents
 ```
 
-Each command also updates the shared references. Deploying Claude instructions also runs `scripts/link-claude-skills.sh`, which symlinks each skill in `~/.agents/skills/` into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills/`), since Claude does not read `~/.agents/skills/`. Skills already linked under any name are left alone, and existing entries are never overwritten. Broken links pointing into `~/.agents/skills/` (deleted skills) are removed; other entries are untouched. Despite its name, `pnpm copy:shared:agents` deploys both the shared references and instructions for all three harnesses.
+Each command also updates the shared references. Deploying Claude instructions also runs `scripts/link-claude-skills.sh`, which symlinks each skill in `~/.agents/skills/` into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills/`), since Claude does not read `~/.agents/skills/`. Skills already linked under any name are left alone, and existing entries are never overwritten. Broken links pointing into `~/.agents/skills/` (deleted skills) are removed; other entries are untouched. Pi reads `~/.agents/skills/` directly, so it needs no links and `~/.pi/agent/skills/` is not managed. Despite its name, `pnpm copy:shared:agents` deploys both the shared references and instructions for all three harnesses.
 
 ### Skills
 

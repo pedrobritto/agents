@@ -43,4 +43,4 @@ worktrees
 writing-react
 ```
 
-Inventory: skills under `~/.agents/skills/`, `~/.pi/agent/skills/`, and the installed `pi-subagents` package at the time this file was created. Update this diagram when skill imports or the available skill set change.
+Inventory: skills under `~/.agents/skills/` and the installed `pi-subagents` package at the time this file was created. Update this diagram when skill imports or the available skill set change.
