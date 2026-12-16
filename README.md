@@ -126,10 +126,34 @@ Commands create missing directories and overwrite matching deployed files; unrel
 
 Shared references and copied local skills always live under `~/.agents`, regardless of harness directory overrides. References left over in `~/.codex/instruction-references/` from the old layout are no longer used and can be archived.
 
+## Skill evals
+
+```sh
+pnpm eval:skill plan-small
+```
+
+This builds the skills, packages the chosen one as a temporary plugin, and runs its cases from `evals/<skill>/` with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Runs call the model and count toward your usage. The model, judge model, and effort are pinned in `scripts/eval-skill.cjs`; reports stay local.
+
+Each run keeps its plugin and results in `dist/evals/<skill>/<timestamp>/`. Extra options are forwarded, for example one run of one case without the no-skill baseline:
+
+```sh
+pnpm eval:skill plan-small --case clear-task --runs 1 --ablation none
+```
+
+A case can continue a saved conversation (`history.jsonl`). Write `{{skill}}` where the loaded skill text goes; it is filled with the version being scored.
+
+Cases are tagged `behavior` or `trigger`; select them with `--tag`. To score another version of the skill without editing it, pass a complete `SKILL.md` with snippets already expanded:
+
+```sh
+pnpm eval:skill plan-small --skill-file <path> --tag behavior --ablation none
+```
+
+Your global instructions are not loaded, so scores show what the skill achieves on its own.
+
 ## Tests
 
 ```sh
 pnpm test
 ```
 
-Tests cover building skills from snippets, deploying them, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.
+Tests cover building skills from snippets, packaging skill evals (with a stubbed Claude CLI), deploying skills, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.

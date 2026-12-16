@@ -7,6 +7,7 @@
     "sync:skills": "node ./scripts/manage-skills.cjs sync",
     "install:skills": "node ./scripts/manage-skills.cjs install",
     "build:skills": "node ./scripts/build-skills.cjs",
+    "eval:skill": "node ./scripts/eval-skill.cjs",
     "test": "node --test scripts/*.test.cjs",
     "copy:all": "pnpm run copy:global:skills && pnpm run copy:global:agents",
     "copy:global:skills": "bash ./scripts/copy-skills.sh",
