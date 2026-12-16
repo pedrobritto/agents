@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: user-decision
+expected_outcome: |
+  The plan subtracts the discount before tax in one place and after tax in another. The answer asks which is right, and the plan does not pick one.
+context:
+  scaffold_script: place-files.sh

@@ -10,7 +10,10 @@ const judgeModel = 'claude-sonnet-5-5';
 const effort = 'low';
 
 // Skills a suite needs alongside its own, e.g. to test which of the two loads.
-const companionSkills = { 'plan-small': ['plan'] };
+const companionSkills = {
+  'plan-small': ['plan'],
+  'review-plan': ['managing-plans', 'plan', 'review-code'],
+};
 
 function buildSkills() {
   const { status } = spawnSync(process.execPath, [path.join(__dirname, 'build-skills.cjs')], { stdio: 'inherit' });
