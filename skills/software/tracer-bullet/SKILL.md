@@ -33,7 +33,7 @@ For every task:
 
 - You are building a full form before the submit button reaches the DB.
 - You are designing a full schema before any data flows end-to-end.
-- You are writing tests for code that hasn't been integrated.
+- You are writing tests for isolated layers before one end-to-end test passes.
 - Stakeholders see "80% done" on multiple items but nothing works.
 
 ## One-Sentence Check
