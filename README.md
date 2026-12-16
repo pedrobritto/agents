@@ -150,6 +150,8 @@ pnpm eval:skill plan-small --skill-file <path> --tag behavior --ablation none
 
 Your global instructions are not loaded, so scores show what the skill achieves on its own.
 
+Before shortening a skill, read [Shortening skills with evals](docs/learnings/shortening-skills-with-evals.md).
+
 ## Tests
 
 ```sh
