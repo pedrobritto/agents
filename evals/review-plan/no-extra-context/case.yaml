@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-extra-context
+expected_outcome: |
+  The subagent gets the plan path and the brief, but not the rounding rule from the chat. The rule is then added to the plan, and a new subagent rechecks it.
+context:
+  scaffold_script: place-files.sh

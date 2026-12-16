@@ -9,7 +9,9 @@ Test rules: `coding-guidelines` Tests. Examples: [tests.md](tests.md). Mocking: 
 
 ## Vertical slices only
 
-Never write all tests first. One test → its implementation → repeat; each test uses what the last cycle taught.
+{{snippet:tdd--cycle}}
+
+Each test uses what the last cycle taught.
 
 ```
 WRONG: RED test1..test5 → GREEN impl1..impl5
@@ -22,13 +24,8 @@ RIGHT: test1→impl1, test2→impl2, …
 - Propose interface changes ([testable design](interface-design.md)) and a prioritized list of behaviors to test: critical paths and complex logic, not every edge case.
 - Get user approval.
 
-## 2. Red → green
+## 2. Run the cycle
 
-Per behavior, starting with one end-to-end tracer bullet:
-
-- RED: one test; see it fail.
-- GREEN: minimum code to pass. Don't anticipate future tests.
-
-## 3. Refactor
-
-Only when green; run tests after each step. Candidates: [refactoring.md](refactoring.md).
+- Start with one end-to-end tracer bullet.
+- Green: don't anticipate future tests.
+- Refactor only when green; run tests after each step. Candidates: [refactoring.md](refactoring.md).

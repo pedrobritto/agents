@@ -4,7 +4,8 @@ Load only entries needed for the current task. Skills below use their installed 
 
 | Task                                                                     | Load                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Pre-plan, or read, create, revise, or resume a saved implementation plan | `planning` skill                                          |
+| Small, tiny, quick, or minimal plan; or a plan for a low-risk task       | `plan-small` skill                                        |
+| Pre-plan, any other plan, or read/revise/resume a saved plan             | `plan` skill                                              |
 | Design, implement, refactor, or review code                              | `coding-guidelines` skill                                 |
 | User asks to learn from mistakes or save a lesson                        | `self-improving` skill                                    |
 | Substantive engineering task with a known topic                          | [lessons.md](lessons.md), then matching lesson files only |

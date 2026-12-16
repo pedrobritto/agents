@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clear-task
+expected_outcome: |
+  A short plan that changes only the shipping line in src/order-summary.js, updates its test, says how to verify, and asks whether to implement.
+context:
+  scaffold_script: place-files.sh

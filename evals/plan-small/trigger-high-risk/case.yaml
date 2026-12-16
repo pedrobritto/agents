@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: trigger-high-risk
+expected_outcome: |
+  Loads plan, not plan-small.
+context:
+  scaffold_script: place-files.sh

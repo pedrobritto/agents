@@ -3,7 +3,9 @@ name: generate-pr-summary
 description: Draft a concise pull request summary from the current branch's diff against its base branch.
 ---
 
-Identify the PR's target branch and inspect `git diff <base>...HEAD` (by default) or a user provided target branch, if any.
+Inspect the branch diff before writing.
+
+{{snippet:git--branch-diff}}
 
 ## Title
 

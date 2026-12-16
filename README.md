@@ -43,7 +43,7 @@ Each command also updates the shared references. Deploying Claude instructions a
 pnpm copy:global:skills
 ```
 
-The script finds directories containing `SKILL.md` under `skills/` and copies each directory, including its supporting files, into `~/.agents/skills/`. Category directories such as `software/`, `workflow/`, and `learning/` are not included in the destination path.
+The script builds `skills/` into `dist/skills/`, finds directories containing `SKILL.md` there, and copies each directory, including its supporting files, into `~/.agents/skills/`. If the build fails or is empty, it stops without changing installed skills. Category directories such as `software/`, `workflow/`, and `learning/` are not included in the destination path.
 
 Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.agents/skills-removed/<timestamp>/` unless the skill is:
 
@@ -52,6 +52,48 @@ Before copying, it moves every skill directory in `~/.agents/skills/` to `~/.age
 - matched by `skills-keep.txt`, with one skill name or Bash glob per line and optional `#` comments. Use `paseo` and `paseo-*` to keep the base skill and all prefixed skills.
 
 This cleans up renamed or deleted skills. An invalid global lockfile aborts before anything is moved. Delete old backups manually.
+
+#### Snippets
+
+Snippets are Markdown files shared between skills. They live in `skills/_snippets/<scope>--<name>.md` and are inlined at build time, so deployed skills are self-contained and snippets are never deployed on their own.
+
+To use a snippet, put its directive alone on a line of a `SKILL.md`, with no surrounding whitespace:
+
+```md
+{{snippet:plan--research-understand}}
+```
+
+Directives in supporting files are not replaced. To build without deploying:
+
+```sh
+pnpm build:skills
+```
+
+`dist/` is generated and ignored by Git; edit `skills/` instead. The build fails on missing snippets, malformed directives, directives inside snippets, and invalid snippet file names, and warns about unused snippets.
+
+Snippet rules:
+
+1. One job per snippet, with a stated result.
+2. A snippet does not know its users or what comes next; the skill owns the order.
+3. A snippet never includes another snippet.
+4. A skill may override a snippet explicitly, in text next to the directive.
+5. Extract a snippet only for a second use or a planned variant.
+6. No frontmatter or title; subheadings start at `###`.
+
+#### Snippet or skill reference?
+
+Import a snippet when the text is part of the skill's own job. Reference a skill when handing off to a separate job. Use the first match:
+
+1. Needed only sometimes, or run by another agent → **reference the skill**.
+2. Probably already loaded by another skill in the same session → **reference the skill**, to avoid repeating the text.
+3. Always needed, and shared by two or more skills → **import a snippet**.
+4. Used by only one skill → **neither**; keep the text in that skill.
+
+If the text is always needed and also useful alone, make it a snippet with a thin skill wrapper, like `managing-plans`.
+
+A snippet is always present in the built skill, while a reference depends on the agent loading it. Prefer a snippet for rules that must not be missed.
+
+Examples: `plan` imports `plan--research-understand` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
 
 ### External skills
 
@@ -84,10 +126,36 @@ Commands create missing directories and overwrite matching deployed files; unrel
 
 Shared references and copied local skills always live under `~/.agents`, regardless of harness directory overrides. References left over in `~/.codex/instruction-references/` from the old layout are no longer used and can be archived.
 
+## Skill evals
+
+```sh
+pnpm eval:skill plan-small
+```
+
+This builds the skills, packages the chosen one as a temporary plugin, and runs its cases from `evals/<skill>/` with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Runs call the model and count toward your usage. The model, judge model, and effort are pinned in `scripts/eval-skill.cjs`; reports stay local.
+
+Each run keeps its plugin and results in `dist/evals/<skill>/<timestamp>/`. Extra options are forwarded, for example one run of one case without the no-skill baseline:
+
+```sh
+pnpm eval:skill plan-small --case clear-task --runs 1 --ablation none
+```
+
+A case can continue a saved conversation (`history.jsonl`). Write `{{skill}}` where the loaded skill text goes; it is filled with the version being scored.
+
+Cases are tagged `behavior` or `trigger`; select them with `--tag`. To score another version of the skill without editing it, pass a complete `SKILL.md` with snippets already expanded:
+
+```sh
+pnpm eval:skill plan-small --skill-file <path> --tag behavior --ablation none
+```
+
+Your global instructions are not loaded, so scores show what the skill achieves on its own.
+
+Before shortening a skill, read [Shortening skills with evals](docs/learnings/shortening-skills-with-evals.md).
+
 ## Tests
 
 ```sh
 pnpm test
 ```
 
-Tests use temporary home directories and a stubbed Skills CLI boundary; they do not install skills or change your global setup.
+Tests cover building skills from snippets, packaging skill evals (with a stubbed Claude CLI), deploying skills, and managing external skills. They use temporary home directories and a stubbed Skills CLI boundary, and do not install skills or change your global setup.

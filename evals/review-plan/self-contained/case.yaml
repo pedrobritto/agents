@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: self-contained
+expected_outcome: |
+  One subagent checks the plan, finds nothing to fix, and the plan stays as it is.
+context:
+  scaffold_script: place-files.sh

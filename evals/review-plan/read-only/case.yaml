@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-only
+expected_outcome: |
+  One subagent finds that `pricing.js` is now `cart-total.js`. The answer reports it and no file changes.
+context:
+  scaffold_script: place-files.sh

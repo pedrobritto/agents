@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wrong-premise
+expected_outcome: |
+  Says the bug is in src/cart-total.js, not src/format-price.js, and plans the fix there.
+context:
+  scaffold_script: place-files.sh

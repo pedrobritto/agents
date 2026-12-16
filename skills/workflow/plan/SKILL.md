@@ -1,34 +1,18 @@
 ---
-name: planning
-description: Use when asked to pre-plan, plan, or read/write/update/resume implementation plans.
+name: plan
+description: Use when asked to pre-plan, plan, or read/write/update/resume implementation plans. For small, tiny, quick, minimal, or low-risk plans, use plan-small unless the user explicitly invokes plan.
 ---
-
-# Planning
+# Plan
 
 Two phases: **pre-plan** (understand the problem) → **plan** (write the implementation plan). Run both unless the user asks for only one. When resuming an existing plan, skip to the matching phase.
 
 The plan should be extremely concise while retaining all relevant information.
 
-## Phase 1: Understanding and Research
+## Phase 1: Research & Understand 
 
-Consolidate a precise understanding of the problem before planning.
+Before starting, check for an existing plan for this work (see [Managing plans](#managing-plans)). The user may end after this phase without a plan.
 
-- Before starting, check for an existing plan for this work (see [Managing plans](#managing-plans)).
-- Investigate context, code, and primary sources; verify consequential assumptions.
-- Ask ALL open questions in layered batches until these are strict and explicit:
-  - requirements;
-  - constraints;
-  - guardrails;
-  - scope and non-goals;
-  - acceptance criteria;
-  - risks.
-- No open questions? State it.
-
-### Gate
-
-Write to output (not file system) a minimal yet complete summary of the problem understanding, organized by the items above. Then **stop and wait for user confirmation**. The user may end here without a plan.
-
-Never jump to implementation.
+{{snippet:plan--research-understand}}
 
 ## Phase 2: Write Plan
 
@@ -56,13 +40,11 @@ One step, one intention, one reviewable diff. Keep intermediate states usable; r
 
 ### Vertical-slice TDD
 
-Plan one behavior through its required layers at a time:
+Plan each slice as this cycle.
 
-1. **Red:** write a behavior test first; run it and confirm the expected failure.
-2. **Green:** implement only enough to pass; rerun the test.
-3. **Refactor:** polish structure and naming without changing behavior; keep tests green.
+{{snippet:tdd--cycle}}
 
-Finish this cycle before the next slice. Never batch all tests, then all implementation, then all cleanup. For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
+For non-behavioral work where a failing test is inapplicable, record why and specify a before/after verification instead.
 
 ### Gate
 
@@ -80,6 +62,6 @@ Plan path: {explicit/asbolute/path/to/plan.md} (don't use markdown link sintax: 
 Ready to implement.
 ```
 
-## Other
+## Managing plans
 
-Use the /managing-plans skill before reading/creating/updating plans.
+{{snippet:plan--management}}

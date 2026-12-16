@@ -2,8 +2,19 @@
 
 Arrows point from an imported dependency to the skill/ref that imports it. Only explicit dependencies between skills and instruction files are shown; every available skill is listed, including skills with no declared dependency.
 
+`_snippets/<name>` is a snippet from `skills/_snippets/`, inlined at build time.
+
 ```text
-managing-plans → planning → orchestrate-coding-session
+_snippets/plan--management → managing-plans
+_snippets/plan--management → plan → orchestrate-coding-session
+_snippets/plan--research-understand → plan
+_snippets/git--branch-diff → code-simplify
+_snippets/git--branch-diff → find-tech-debt
+_snippets/git--branch-diff → generate-pr-summary
+_snippets/git--branch-diff → review-code
+_snippets/tdd--cycle → plan
+_snippets/tdd--cycle → tdd
+review-plan → plan
 managing-plans → review-code → orchestrate-coding-session
 managing-plans → review-plan
 caveman → instructions/AGENTS.md
@@ -14,8 +25,6 @@ orca-cli → orchestration
 pi-subagents → council-mode
 
 council-mode
-find-tech-debt
-generate-pr-summary
 jsdocs
 manual-acceptance-tests
 mastery-teach

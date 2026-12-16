@@ -1,0 +1,1 @@
+Use the diff scope you were given. Otherwise use `git diff origin/<base>...HEAD`, where `<base>` is the target branch you were given, the PR's target branch, or the repository's default branch, in that order.

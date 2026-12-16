@@ -65,7 +65,9 @@ Simplification has a failure mode: over-simplification. Watch for these traps:
 
 ### 5. Your Scope
 
-Refine diff of HEAD vs origin/base branch by default. User may override scope.
+Refine only the code in scope.
+
+{{snippet:git--branch-diff}}
 
 ## Process
 
