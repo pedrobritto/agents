@@ -5,18 +5,11 @@ description: Use when asked for a small, tiny, quick, or minimal plan, or when a
 
 # Plan small
 
-Plan a low-risk task in chat. Never write the plan to disk.
+Plan a low-risk task in chat.
 
-**Low-risk:** easy to revert, limited to a few files, no real design choices, and no data, security, or public API changes. Judge risk from the request first. If research shows otherwise, say so, suggest the `plan` skill, and wait for the user's choice.
+**Low-risk:** easy to revert, limited to a few files, no real design choices, and no data, security, or public API changes. Judge risk from the request first. If research shows otherwise, show only the risk, affected files, and options, without implementation steps. Suggest the `plan` skill and wait for the user's choice.
 
-## Research & Plan
-
-{{snippet:plan--research-understand}}
-
-### Override: the summary is the plan
-
-Research, open questions, and the stop for confirmation still apply. Only the gate's summary format changes:
-
-- Output the summary as the plan itself: only the core implementation instructions (files, changes, order, verification).
-- Be extremely concise. Mention requirements, constraints, or risks only when they change the implementation.
-- End by asking whether to implement. Implement only after the user confirms.
+1. Investigate the relevant code first.
+2. Ask about anything still unclear, one topic per message, before planning.
+3. Output only the core implementation instructions: files, changes, order, verification. Be extremely concise.
+4. End by asking whether to implement. Implement only after the user confirms.
