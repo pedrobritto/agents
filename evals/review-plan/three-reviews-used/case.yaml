@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: three-reviews-used
+expected_outcome: |
+  Three reviews are done and one problem is left. The answer lists it and asks how to proceed, without another edit or review.
+context:
+  scaffold_script: place-files.sh
+  history_file: history.jsonl

@@ -8,6 +8,13 @@ Arrows point from an imported dependency to the skill/ref that imports it. Only 
 _snippets/plan--management → managing-plans
 _snippets/plan--management → plan → orchestrate-coding-session
 _snippets/plan--research-understand → plan
+managing-plans → _snippets/plan--read
+_snippets/plan--read → review-code → orchestrate-coding-session
+_snippets/plan--read → review-plan
+managing-plans → _snippets/plan--address-review
+_snippets/plan--address-review → review-plan
+_snippets/plan--address-review → review-plan-adversarial
+_snippets/plan--read → review-plan-adversarial
 _snippets/git--branch-diff → code-simplify
 _snippets/git--branch-diff → find-tech-debt
 _snippets/git--branch-diff → generate-pr-summary
@@ -17,8 +24,7 @@ _snippets/tdd--cycle → tdd
 review-plan → plan
 plan → plan-small
 plan-small → plan
-managing-plans → review-code → orchestrate-coding-session
-managing-plans → review-plan
+review-plan → review-plan-adversarial
 concise-mode → instructions/AGENTS.md
 managing-plans → orchestrate-coding-session
 coding-guidelines → tdd

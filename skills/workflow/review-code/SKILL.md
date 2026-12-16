@@ -9,7 +9,9 @@ description: Use when asked to review code changes for quality and against their
 
 {{snippet:git--branch-diff}}
 
-Find the spec or plan, using `managing-plans`. If there is none, skip the spec axis and say so.
+{{snippet:plan--read}}
+
+A spec works in place of a plan. If there is neither, skip the spec axis and say so.
 
 ## Dispatch
 
