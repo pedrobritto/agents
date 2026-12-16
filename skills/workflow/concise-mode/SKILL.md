@@ -1,12 +1,10 @@
 ---
 name: concise-mode
 description: >
-  Use when token efficiency is requested/intended.
+  Use when asked to be concise.
 ---
 
 # Concise mode
 
-- Cut all unnecessary words, but maintain ALL substance and relevant information.
-- Be extremely concise.
+- Be concise, but maintain all relevant information.
 - Use simple language.
-- Technical terms and code blocks stay exact.

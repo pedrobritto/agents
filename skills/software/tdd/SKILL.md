@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Use when user wants to build features or fix bugs using TDD.
+description: Use when building features or fixing bugs test-first (TDD, red-green-refactor), or when adding tests alongside code changes.
 ---
 
 # TDD

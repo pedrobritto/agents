@@ -15,21 +15,29 @@ _snippets/git--branch-diff → review-code
 _snippets/tdd--cycle → plan
 _snippets/tdd--cycle → tdd
 review-plan → plan
+plan → plan-small
+plan-small → plan
 managing-plans → review-code → orchestrate-coding-session
 managing-plans → review-plan
-caveman → instructions/AGENTS.md
+concise-mode → instructions/AGENTS.md
 managing-plans → orchestrate-coding-session
-orchestrate-coding-session → instruction-references/routing.md
 coding-guidelines → tdd
+jsdocs → coding-guidelines
+tdd → coding-guidelines
 orca-cli → orchestration
+paseo → paseo-advisor
+paseo → paseo-committee
+paseo → paseo-handoff
+paseo → paseo-help
+paseo-help → paseo
 pi-subagents → council-mode
 
 council-mode
-jsdocs
 manual-acceptance-tests
 mastery-teach
+paseo-plugin
 pi-subagents
-self-improving
+pl-guidelines
 tracer-bullet
 worktrees
 writing-react

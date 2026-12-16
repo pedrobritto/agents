@@ -1,9 +1,11 @@
 ---
 name: coding-guidelines
-description: Use when writing/editing code.
+description: Use when designing, writing, editing, refactoring, or reviewing code.
 ---
 
 # Coding guidelines
+
+Consider `jsdocs` when documenting code.
 
 ## Before writing
 
@@ -33,6 +35,7 @@ Skip unconfirmed/unnecessary needs and name them. Otherwise, stop at the first o
 
 ## Tests
 
+- Default to test-first; load `tdd`.
 - Test observable behavior, not implementation. One behavior per test. Cover critical paths: main behavior, error handling, and conditionals.
 - UI queries: user-visible text > `data-testid` > IDs > tag names. Use `waitFor()` for async assertions when supported, never for synchronous checks.
 - Mock external boundaries only, not internal hooks, functions, or components. Isolate mocks, storage, cookies, and caches between tests.

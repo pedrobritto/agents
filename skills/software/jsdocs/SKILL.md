@@ -1,6 +1,6 @@
 ---
 name: jsdocs
-description: Use when writing JSDoc comments.
+description: Use when writing, editing, or reviewing JSDoc comments, or deciding whether JS/TS code needs them.
 ---
 
 # JSDocs

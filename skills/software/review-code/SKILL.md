@@ -2,9 +2,10 @@
 name: review-code
 description: Independently review code changes against a written plan without editing files.
 ---
+
 # Code Review
 
-Review a diff's code quality and its intent against a written plan. 
+Review a diff's code quality and its intent against a written plan.
 
 ## Diff
 
@@ -23,9 +24,7 @@ sentence on why it matters:
 1. Plan violations: decisions ignored, constraints broken, steps missing.
 2. Behavior changes that are not in the plan.
 3. Bugs and unhandled edge cases.
-4. 
-
-   Overcomplicated logic that can be simplified.
+4. Overcomplicated logic that can be simplified.
 5. Missing or weak tests for the changed behavior.
 6. Security concerns.
 
