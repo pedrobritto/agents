@@ -3,7 +3,7 @@
 **Applies when:** creating, shortening, or comparing versions of a skill.
 
 **Problem:**
-- Skills collect instructions that don't change the result. `plan-small` went from 262 to 139 words and still passed every behavior case.
+- Skills collect instructions that don't change the result. `write-plan-small` went from 262 to 139 words and still passed every behavior case.
 - Scores can mislead. Several failures came from graders that were too strict or a weak judge model, not from the skill.
 
 **Do instead:**

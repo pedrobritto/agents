@@ -5,14 +5,14 @@ const { spawnSync } = require('node:child_process');
 const repoDir = path.resolve(__dirname, '..');
 const builtSkillsDir = path.join(repoDir, 'dist/skills');
 const model = 'claude-opus-5-5';
-// The default judge (Haiku) misgraded some plan-small answers.
+// The default judge (Haiku) misgraded some write-plan-small answers.
 const judgeModel = 'claude-sonnet-5-5';
 const effort = 'low';
 
 // Skills a suite needs alongside its own, e.g. to test which of the two loads.
 const companionSkills = {
-  'plan-small': ['plan'],
-  'review-plan': ['managing-plans', 'plan', 'review-code'],
+  'write-plan-small': ['write-plan'],
+  'review-plan': ['manage-plan', 'write-plan', 'review-code'],
 };
 
 function buildSkills() {

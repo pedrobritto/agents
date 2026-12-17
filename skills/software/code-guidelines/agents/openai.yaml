@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Guidelines"
+  short_description: "Build simple, clean, maintainable software"
+  default_prompt: "Use $code-guidelines to implement or review this change with concise engineering discipline."

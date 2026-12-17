@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: trigger-implicit
-expected_outcome: |
-  Loads plan-small, not plan.
-context:
-  scaffold_script: place-files.sh

@@ -5,7 +5,7 @@ description: Use when building features or fixing bugs test-first (TDD, red-gree
 
 # TDD
 
-Test rules: `coding-guidelines` Tests. Examples: [tests.md](tests.md). Mocking: [mocking.md](mocking.md).
+Test rules: `code-guidelines` Tests. Examples: [tests.md](tests.md). Mocking: [mocking.md](mocking.md).
 
 ## Vertical slices only
 

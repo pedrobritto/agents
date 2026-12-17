@@ -89,11 +89,11 @@ Import a snippet when the text is part of the skill's own job. Reference a skill
 3. Always needed, and shared by two or more skills → **import a snippet**.
 4. Used by only one skill → **neither**; keep the text in that skill.
 
-If the text is always needed and also useful alone, make it a snippet with a thin skill wrapper, like `managing-plans`.
+If the text is always needed and also useful alone, make it a snippet with a thin skill wrapper, like `manage-plan`.
 
 A snippet is always present in the built skill, while a reference depends on the agent loading it. Prefer a snippet for rules that must not be missed.
 
-Examples: `plan` imports `plan--research-understand` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
+Examples: `write-plan` imports `plan--research-understand` because it always needs it, and references `review-plan` because the review is optional and runs in a fresh agent.
 
 ### External skills
 
@@ -129,7 +129,7 @@ Shared references and copied local skills always live under `~/.agents`, regardl
 ## Skill evals
 
 ```sh
-pnpm eval:skill plan-small
+pnpm eval:skill write-plan-small
 ```
 
 This builds the skills, packages the chosen one as a temporary plugin, and runs its cases from `evals/<skill>/` with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Runs call the model and count toward your usage. The model, judge model, and effort are pinned in `scripts/eval-skill.cjs`; reports stay local.
@@ -137,7 +137,7 @@ This builds the skills, packages the chosen one as a temporary plugin, and runs 
 Each run keeps its plugin and results in `dist/evals/<skill>/<timestamp>/`. Extra options are forwarded, for example one run of one case without the no-skill baseline:
 
 ```sh
-pnpm eval:skill plan-small --case clear-task --runs 1 --ablation none
+pnpm eval:skill write-plan-small --case clear-task --runs 1 --ablation none
 ```
 
 A case can continue a saved conversation (`history.jsonl`). Write `{{skill}}` where the loaded skill text goes; it is filled with the version being scored.
@@ -145,7 +145,7 @@ A case can continue a saved conversation (`history.jsonl`). Write `{{skill}}` wh
 Cases are tagged `behavior` or `trigger`; select them with `--tag`. To score another version of the skill without editing it, pass a complete `SKILL.md` with snippets already expanded:
 
 ```sh
-pnpm eval:skill plan-small --skill-file <path> --tag behavior --ablation none
+pnpm eval:skill write-plan-small --skill-file <path> --tag behavior --ablation none
 ```
 
 Your global instructions are not loaded, so scores show what the skill achieves on its own.

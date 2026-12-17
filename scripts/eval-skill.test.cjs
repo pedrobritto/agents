@@ -29,10 +29,10 @@ function fixture() {
   }
 
   write('skills/_snippets/plan--gate.md', 'Stop.\n');
-  write('skills/workflow/plan-small/SKILL.md', '{{snippet:plan--gate}}\n');
-  write('skills/workflow/plan/SKILL.md', '# Plan\n');
+  write('skills/workflow/write-plan-small/SKILL.md', '{{snippet:plan--gate}}\n');
+  write('skills/workflow/write-plan/SKILL.md', '# Plan\n');
   write('skills/workflow/other/SKILL.md', '# Other\n');
-  write('evals/plan-small/clear-task/prompt.md', 'Plan it.\n');
+  write('evals/write-plan-small/clear-task/prompt.md', 'Plan it.\n');
 
   const bin = path.join(root, 'bin');
   fs.mkdirSync(bin);
@@ -53,19 +53,19 @@ function fixture() {
 
 test('packages the built skill, its companions, and its cases as a plugin', () => {
   const f = fixture();
-  const result = f.run(['plan-small']);
+  const result = f.run(['write-plan-small']);
 
   assert.equal(result.status, 0, result.stderr);
   const plugin = f.claudeCall().args[2];
-  assert.equal(fs.readFileSync(path.join(plugin, 'skills/plan-small/SKILL.md'), 'utf8'), 'Stop.\n');
-  assert.deepEqual(fs.readdirSync(path.join(plugin, 'skills')).sort(), ['plan', 'plan-small']);
+  assert.equal(fs.readFileSync(path.join(plugin, 'skills/write-plan-small/SKILL.md'), 'utf8'), 'Stop.\n');
+  assert.deepEqual(fs.readdirSync(path.join(plugin, 'skills')).sort(), ['write-plan', 'write-plan-small']);
   assert.equal(fs.existsSync(path.join(plugin, 'evals/clear-task/prompt.md')), true);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(plugin, '.claude-plugin/plugin.json'), 'utf8')).name, 'eval-plan-small');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(plugin, '.claude-plugin/plugin.json'), 'utf8')).name, 'eval-write-plan-small');
 });
 
 test('pins the model and effort, keeps the report local, and forwards extra options', () => {
   const f = fixture();
-  f.run(['plan-small', '--runs', '1']);
+  f.run(['write-plan-small', '--runs', '1']);
   const { args, effort } = f.claudeCall();
 
   assert.deepEqual(args.slice(0, 2), ['plugin', 'eval']);
@@ -77,7 +77,7 @@ test('pins the model and effort, keeps the report local, and forwards extra opti
 });
 
 test('returns the eval exit status', () => {
-  assert.equal(fixture().run(['plan-small'], 2).status, 2);
+  assert.equal(fixture().run(['write-plan-small'], 2).status, 2);
 });
 
 test('fails without calling Claude when the skill has no suite', () => {
@@ -91,20 +91,20 @@ test('fails without calling Claude when the skill has no suite', () => {
 
 test('does not evaluate a stale build when the build fails', () => {
   const f = fixture();
-  f.write('skills/workflow/plan/SKILL.md', '{{snippet:plan--missing}}\n');
+  f.write('skills/workflow/write-plan/SKILL.md', '{{snippet:plan--missing}}\n');
 
-  assert.equal(f.run(['plan-small']).status, 1);
+  assert.equal(f.run(['write-plan-small']).status, 1);
   assert.equal(f.claudeCall(), null);
 });
 
 test('evaluates a variant file in place of the built skill', () => {
   const f = fixture();
   const variant = f.write('variants/short.md', '# Short\n');
-  const result = f.run(['plan-small', '--skill-file', variant, '--runs', '1']);
+  const result = f.run(['write-plan-small', '--skill-file', variant, '--runs', '1']);
 
   assert.equal(result.status, 0, result.stderr);
   const { args } = f.claudeCall();
-  assert.equal(fs.readFileSync(path.join(args[2], 'skills/plan-small/SKILL.md'), 'utf8'), '# Short\n');
+  assert.equal(fs.readFileSync(path.join(args[2], 'skills/write-plan-small/SKILL.md'), 'utf8'), '# Short\n');
   assert.equal(args.includes('--skill-file'), false);
   assert.deepEqual(args.slice(-2), ['--runs', '1']);
 });
@@ -112,7 +112,7 @@ test('evaluates a variant file in place of the built skill', () => {
 test('rejects a variant with unexpanded snippets', () => {
   const f = fixture();
   const variant = f.write('variants/short.md', '{{snippet:plan--gate}}\n');
-  const result = f.run(['plan-small', '--skill-file', variant]);
+  const result = f.run(['write-plan-small', '--skill-file', variant]);
 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /unexpanded snippet/);
@@ -122,15 +122,15 @@ test('rejects a variant with unexpanded snippets', () => {
 test('rejects --skill-file without a path', () => {
   const f = fixture();
 
-  assert.equal(f.run(['plan-small', '--skill-file']).status, 1);
+  assert.equal(f.run(['write-plan-small', '--skill-file']).status, 1);
   assert.equal(f.claudeCall(), null);
 });
 
 test('fills saved conversations with the skill text being evaluated', () => {
   const f = fixture();
-  const history = f.write('evals/plan-small/follow-up/history.jsonl', '{"text":"Skill:\\n{{skill}}"}\n');
-  const variant = f.write('variants/short.md', '---\nname: plan-small\n---\n\n# Short\n\nSay "$&".\n');
-  const result = f.run(['plan-small', '--skill-file', variant]);
+  const history = f.write('evals/write-plan-small/follow-up/history.jsonl', '{"text":"Skill:\\n{{skill}}"}\n');
+  const variant = f.write('variants/short.md', '---\nname: write-plan-small\n---\n\n# Short\n\nSay "$&".\n');
+  const result = f.run(['write-plan-small', '--skill-file', variant]);
 
   assert.equal(result.status, 0, result.stderr);
   const filled = fs.readFileSync(path.join(f.claudeCall().args[2], 'evals/follow-up/history.jsonl'), 'utf8');

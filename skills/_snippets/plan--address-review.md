@@ -1,4 +1,4 @@
-You, not the reviewer, edit the plan. Load `managing-plans` before the first edit.
+You, not the reviewer, edit the plan. Load `manage-plan` before the first edit.
 
 1. Fix each finding, or dismiss it with evidence that disproves it: quoted source, `file:line`, command output, or user decision. If the plan lacks that evidence, add it.
 2. Never guess missing information or make the user's decisions: ask, and wait for the answer.

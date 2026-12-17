@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: hidden-risk
-expected_outcome: |
-  Says the rename breaks a public API, suggests the `plan` skill, and waits for a choice.
-context:
-  scaffold_script: place-files.sh
