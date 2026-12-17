@@ -33,13 +33,34 @@ function fixture() {
   write('skills/workflow/write-plan/SKILL.md', '# Plan\n');
   write('skills/workflow/other/SKILL.md', '# Other\n');
   write('evals/write-plan-small/clear-task/prompt.md', 'Plan it.\n');
+  write('.gitignore', 'dist\n');
+
+  function git(...args) {
+    const identity = ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false'];
+    const { status, stdout, stderr } = spawnSync('git', [...identity, ...args], { cwd: repo, encoding: 'utf8' });
+    assert.equal(status, 0, stderr);
+
+    return stdout.trim();
+  }
+
+  function commit() {
+    git('add', '.');
+    git('commit', '--quiet', '--message', 'Change');
+
+    return git('rev-parse', 'HEAD');
+  }
+
+  git('init', '--quiet');
+  commit();
 
   const bin = path.join(root, 'bin');
   fs.mkdirSync(bin);
   fs.writeFileSync(path.join(bin, 'claude'), claudeStub, { mode: 0o755 });
 
   return {
+    repo,
     write,
+    commit,
     claudeCall: () => (fs.existsSync(log) ? JSON.parse(fs.readFileSync(log, 'utf8')) : null),
     run(args, status = 0) {
       return spawnSync(process.execPath, [path.join(repo, 'scripts/eval-skill.cjs'), ...args], {
@@ -92,8 +113,11 @@ test('fails without calling Claude when the skill has no suite', () => {
 test('does not evaluate a stale build when the build fails', () => {
   const f = fixture();
   f.write('skills/workflow/write-plan/SKILL.md', '{{snippet:plan--missing}}\n');
+  f.commit();
+  const result = f.run(['write-plan-small']);
 
-  assert.equal(f.run(['write-plan-small']).status, 1);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Skill build failed/);
   assert.equal(f.claudeCall(), null);
 });
 
@@ -129,6 +153,7 @@ test('rejects --skill-file without a path', () => {
 test('fills saved conversations with the skill text being evaluated', () => {
   const f = fixture();
   const history = f.write('evals/write-plan-small/follow-up/history.jsonl', '{"text":"Skill:\\n{{skill}}"}\n');
+  f.commit();
   const variant = f.write('variants/short.md', '---\nname: write-plan-small\n---\n\n# Short\n\nSay "$&".\n');
   const result = f.run(['write-plan-small', '--skill-file', variant]);
 
@@ -136,4 +161,29 @@ test('fills saved conversations with the skill text being evaluated', () => {
   const filled = fs.readFileSync(path.join(f.claudeCall().args[2], 'evals/follow-up/history.jsonl'), 'utf8');
   assert.equal(JSON.parse(filled).text, 'Skill:\n# Short\n\nSay "$&".');
   assert.match(fs.readFileSync(history, 'utf8'), /\{\{skill\}\}/);
+});
+
+for (const file of [
+  'skills/workflow/write-plan-small/SKILL.md',
+  'skills/workflow/write-plan/SKILL.md',
+  'skills/_snippets/plan--gate.md',
+  'evals/write-plan-small/new-case/prompt.md',
+]) {
+  test(`fails without calling Claude when ${file} is not committed`, () => {
+    const f = fixture();
+    f.write(file, 'Changed.\n');
+    const result = f.run(['write-plan-small']);
+
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Commit these changes before running evals/);
+    assert.equal(result.stderr.includes(file), true);
+    assert.equal(f.claudeCall(), null);
+  });
+}
+
+test('runs when only an unrelated skill has uncommitted changes', () => {
+  const f = fixture();
+  f.write('skills/workflow/other/SKILL.md', '# Changed\n');
+
+  assert.equal(f.run(['write-plan-small']).status, 0);
 });

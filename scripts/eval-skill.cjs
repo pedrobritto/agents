@@ -15,6 +15,32 @@ const companionSkills = {
   'review-plan': ['manage-plan', 'write-plan', 'review-code'],
 };
 
+function git(...args) {
+  const { status, stdout, stderr, error } = spawnSync('git', args, { cwd: repoDir, encoding: 'utf8' });
+  if (error) throw error;
+  if (status !== 0) throw new Error(`git ${args[0]} failed: ${stderr.trim()}`);
+
+  return stdout.trimEnd();
+}
+
+function evaluatedSkills(skill) {
+  return [skill, ...(companionSkills[skill] ?? [])];
+}
+
+/** Saved results point to a commit, so everything that affects them must be in it. */
+function requireCommitted(skill) {
+  const changes = git(
+    'status', '--porcelain', '--untracked-files=all', '--',
+    ...evaluatedSkills(skill).map(name => `:(glob)skills/**/${name}/**`),
+    'skills/_snippets',
+    `evals/${skill}`,
+    'scripts/build-skills.cjs',
+    'scripts/eval-skill.cjs',
+  );
+
+  if (changes) throw new Error(`Commit these changes before running evals:\n${changes}`);
+}
+
 function buildSkills() {
   const { status } = spawnSync(process.execPath, [path.join(__dirname, 'build-skills.cjs')], { stdio: 'inherit' });
   if (status !== 0) throw new Error('Skill build failed');
@@ -54,7 +80,7 @@ function createPlugin(skill, suiteDir, variant) {
   const pluginDir = path.join(repoDir, 'dist/evals', skill, timestamp);
   const manifest = { name: `eval-${skill}`, version: '0.0.0', description: `Evaluates the ${skill} skill.` };
 
-  for (const name of [skill, ...(companionSkills[skill] ?? [])]) {
+  for (const name of evaluatedSkills(skill)) {
     fs.cpSync(findBuiltSkill(name), path.join(pluginDir, 'skills', name), { recursive: true });
   }
 
@@ -85,6 +111,7 @@ function evalSkill(skill, options) {
   if (!fs.existsSync(suiteDir)) throw new Error(`No eval suite at evals/${skill}`);
 
   const { variant, claudeArgs } = parseOptions(options);
+  requireCommitted(skill);
   buildSkills();
   const pluginDir = createPlugin(skill, suiteDir, variant);
   const args = [
