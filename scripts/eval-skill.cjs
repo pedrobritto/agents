@@ -94,6 +94,23 @@ function createPlugin(skill, suiteDir, variant) {
   return pluginDir;
 }
 
+/** Copies results out of the ignored dist directory. The CLI writes none when it stops early, e.g. on a bad option. */
+function saveResults(pluginDir, variant, run) {
+  const resultsDir = path.join(pluginDir, 'evals/results');
+  if (!fs.existsSync(resultsDir)) return;
+
+  const savedDir = path.join(repoDir, 'eval-results', run.skill, path.basename(pluginDir));
+
+  for (const entry of fs.readdirSync(resultsDir)) {
+    fs.cpSync(path.join(resultsDir, entry), savedDir, { recursive: true });
+  }
+
+  fs.writeFileSync(path.join(savedDir, 'run.json'), `${JSON.stringify(run, null, 2)}\n`);
+  if (variant !== null) fs.writeFileSync(path.join(savedDir, 'variant.md'), variant);
+
+  console.log(`Saved results in ${path.relative(repoDir, savedDir)}`);
+}
+
 function parseOptions(options) {
   const index = options.indexOf('--skill-file');
   if (index === -1) return { variant: null, claudeArgs: options };
@@ -112,6 +129,7 @@ function evalSkill(skill, options) {
 
   const { variant, claudeArgs } = parseOptions(options);
   requireCommitted(skill);
+  const commit = git('rev-parse', 'HEAD');
   buildSkills();
   const pluginDir = createPlugin(skill, suiteDir, variant);
   const args = [
@@ -131,7 +149,10 @@ function evalSkill(skill, options) {
   });
   if (error) throw error;
 
-  return status ?? 1;
+  const exitStatus = status ?? 1;
+  saveResults(pluginDir, variant, { skill, commit, model, judgeModel, effort, options: claudeArgs, exitStatus });
+
+  return exitStatus;
 }
 
 try {

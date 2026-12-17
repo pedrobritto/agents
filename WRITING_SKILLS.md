@@ -5,3 +5,4 @@
 - Descriptions should start with "Use when", with trigger conditions. If needed to reduce ambiguity, add a "Do not use when/for" section as well.
 - Descriptions should have a crisp trigger, while being as concise as possible. A crisp trigger is more important, though.
 - ALWAYS ask before running skill evals, as they cost money.
+- Commit the skill before running its evals, then commit the saved results in `eval-results/`.

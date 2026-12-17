@@ -132,9 +132,20 @@ Shared references and copied local skills always live under `~/.agents`, regardl
 pnpm eval:skill write-plan-small
 ```
 
-This builds the skills, packages the chosen one as a temporary plugin, and runs its cases from `evals/<skill>/` with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Runs call the model and count toward your usage. The model, judge model, and effort are pinned in `scripts/eval-skill.cjs`; reports stay local.
+This builds the skills, packages the chosen one as a temporary plugin, and runs its cases from `evals/<skill>/` with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Runs call the model and count toward your usage. The model, judge model, and effort are pinned in `scripts/eval-skill.cjs`; reports are not published to claude.ai.
 
-Each run keeps its plugin and results in `dist/evals/<skill>/<timestamp>/`. Extra options are forwarded, for example one run of one case without the no-skill baseline:
+Commit the skill first: the command stops if the skill, the skills packaged with it, any snippet, its eval suite, or the build and eval scripts have uncommitted changes.
+
+Each run saves its results in `eval-results/<skill>/<timestamp>/`. Commit them to keep the history:
+
+- `run.json`: commit hash, models, effort, options, and exit status.
+- `aggregate-result.json`: prompts, graders, scores, cost, and duration.
+- `report.html`: the readable report.
+- `variant.md`: the scored text, only for `--skill-file` runs.
+
+Full conversation traces are not saved. The plugin that was scored stays in `dist/evals/<skill>/<timestamp>/`, which Git ignores.
+
+Extra options are forwarded, for example one run of one case without the no-skill baseline:
 
 ```sh
 pnpm eval:skill write-plan-small --case clear-task --runs 1 --ablation none
@@ -142,7 +153,7 @@ pnpm eval:skill write-plan-small --case clear-task --runs 1 --ablation none
 
 A case can continue a saved conversation (`history.jsonl`). Write `{{skill}}` where the loaded skill text goes; it is filled with the version being scored.
 
-Cases are tagged `behavior` or `trigger`; select them with `--tag`. To score another version of the skill without editing it, pass a complete `SKILL.md` with snippets already expanded:
+Cases are tagged `behavior` or `trigger`; select them with `--tag`. To score another version of the skill without editing or committing it, pass a complete `SKILL.md` with snippets already expanded:
 
 ```sh
 pnpm eval:skill write-plan-small --skill-file <path> --tag behavior --ablation none

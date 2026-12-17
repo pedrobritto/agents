@@ -7,6 +7,13 @@ const { test } = require('node:test');
 
 const claudeStub = `#!/usr/bin/env node
 const fs = require('node:fs');
+const path = require('node:path');
+if (process.env.STUB_RESULTS === 'yes') {
+  const results = path.join(process.argv[4], 'evals/results/run');
+  fs.mkdirSync(results, { recursive: true });
+  fs.writeFileSync(path.join(results, 'aggregate-result.json'), '{"costUsd":1}');
+  fs.writeFileSync(path.join(results, 'report.html'), '<p>Report</p>');
+}
 fs.writeFileSync(process.env.STUB_LOG, JSON.stringify({ args: process.argv.slice(2), effort: process.env.CLAUDE_CODE_EFFORT_LEVEL }));
 process.exit(Number(process.env.STUB_STATUS));
 `;
@@ -61,12 +68,18 @@ function fixture() {
     repo,
     write,
     commit,
+    head: () => git('rev-parse', 'HEAD'),
+    savedRuns() {
+      const dir = path.join(repo, 'eval-results/write-plan-small');
+
+      return fs.existsSync(dir) ? fs.readdirSync(dir).map(name => path.join(dir, name)) : [];
+    },
     claudeCall: () => (fs.existsSync(log) ? JSON.parse(fs.readFileSync(log, 'utf8')) : null),
-    run(args, status = 0) {
+    run(args, status = 0, results = 'yes') {
       return spawnSync(process.execPath, [path.join(repo, 'scripts/eval-skill.cjs'), ...args], {
         cwd: root,
         encoding: 'utf8',
-        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, STUB_LOG: log, STUB_STATUS: String(status) },
+        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, STUB_LOG: log, STUB_STATUS: String(status), STUB_RESULTS: results },
       });
     },
   };
@@ -186,4 +199,57 @@ test('runs when only an unrelated skill has uncommitted changes', () => {
   f.write('skills/workflow/other/SKILL.md', '# Changed\n');
 
   assert.equal(f.run(['write-plan-small']).status, 0);
+});
+
+test('saves all results with the commit and settings they ran on', () => {
+  const f = fixture();
+  const commit = f.head();
+  const result = f.run(['write-plan-small', '--runs', '1']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const [saved, ...others] = f.savedRuns();
+  assert.deepEqual(others, []);
+  assert.equal(fs.readFileSync(path.join(saved, 'aggregate-result.json'), 'utf8'), '{"costUsd":1}');
+  assert.equal(fs.readFileSync(path.join(saved, 'report.html'), 'utf8'), '<p>Report</p>');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(saved, 'run.json'), 'utf8')), {
+    skill: 'write-plan-small',
+    commit,
+    model: 'claude-opus-5-5',
+    judgeModel: 'claude-sonnet-5-5',
+    effort: 'low',
+    options: ['--runs', '1'],
+    exitStatus: 0,
+  });
+});
+
+test('saves the results of a failed eval', () => {
+  const f = fixture();
+
+  assert.equal(f.run(['write-plan-small'], 1).status, 1);
+  const [saved] = f.savedRuns();
+  assert.equal(JSON.parse(fs.readFileSync(path.join(saved, 'run.json'), 'utf8')).exitStatus, 1);
+});
+
+test('saves nothing when Claude writes no results', () => {
+  const f = fixture();
+
+  assert.equal(f.run(['write-plan-small'], 2, 'no').status, 2);
+  assert.deepEqual(f.savedRuns(), []);
+});
+
+test('saved results do not block the next run', () => {
+  const f = fixture();
+  f.run(['write-plan-small']);
+
+  assert.equal(f.run(['write-plan-small']).status, 0);
+  assert.equal(f.savedRuns().length, 2);
+});
+
+test('saves the exact text of a variant, since it is in no commit', () => {
+  const f = fixture();
+  const variant = f.write('variants/short.md', '# Short\n');
+  f.run(['write-plan-small', '--skill-file', variant]);
+
+  const [saved] = f.savedRuns();
+  assert.equal(fs.readFileSync(path.join(saved, 'variant.md'), 'utf8'), '# Short\n');
 });
