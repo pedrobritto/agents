@@ -1,6 +1,6 @@
 ---
 name: manage-plan
-description: use before reading/creating/updating plans.
+description: Use when about to read, create, or update a saved plan.
 ---
 
 # Manage plan

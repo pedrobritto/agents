@@ -1,6 +1,6 @@
 ---
 name: write-plan
-description: Use when asked to pre-plan, plan, or read/write/update/resume implementation plans. For small, tiny, quick, minimal, or low-risk plans, use write-plan-small unless the user explicitly invokes write-plan.
+description: Use when asked to pre-plan, plan, or read/write/update/resume implementation plans. Do not use for small, tiny, quick, minimal, or low-risk plans, unless the user explicitly invokes write-plan; use write-plan-small.
 ---
 # Write plan
 

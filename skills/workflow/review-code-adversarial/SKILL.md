@@ -1,6 +1,6 @@
 ---
 name: review-code-adversarial
-description: Use when asked for an adversarial, harsh, or skeptical review of code changes. For a regular code review, use review-code.
+description: Use when asked for an adversarial, harsh, or skeptical review of code changes. Do not use for a regular code review; use review-code.
 ---
 
 # Adversarial code review

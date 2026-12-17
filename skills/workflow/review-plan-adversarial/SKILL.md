@@ -1,6 +1,6 @@
 ---
 name: review-plan-adversarial
-description: Use when asked for an adversarial, harsh, or stress-test review of a saved plan. For a regular plan review, use review-plan.
+description: Use when asked for an adversarial, harsh, or stress-test review of a saved plan. Do not use for a regular plan review; use review-plan.
 ---
 
 # Adversarial plan review

@@ -1,6 +1,6 @@
 ---
 name: tracer-bullet
-description: Use when implementing new features, building systems, or user says "tracer bullet", "thin slice", or "end-to-end first". Guides vertical-slice delivery over horizontal-layer building.
+description: Use when implementing new features, building systems, or user says "tracer bullet", "thin slice", or "end-to-end first".
 ---
 
 # Tracer Bullet Method

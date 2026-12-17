@@ -1,6 +1,6 @@
 ---
 name: mastery-teach
-description: Build and follow an evidence-grounded competency map to teach a topic over many sessions, with external assessments, retention checks, and persistent progress.
+description: Use when teaching or learning a topic over many sessions, with a researched competency map, external assessments, and retention checks.
 disable-model-invocation: true
 argument-hint: "What would you like to learn or continue learning?"
 ---

@@ -1,6 +1,6 @@
 ---
 name: review-plan
-description: Review a saved implementation plan for self-containment when the user asks for a plan review.
+description: Use when asked to review a saved plan, or whether someone could implement it without more context. Do not use to review code; use review-code.
 ---
 
 # Plan Review

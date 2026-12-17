@@ -1,6 +1,6 @@
 ---
 name: gen-pr-summary
-description: Draft a concise pull request summary from the current branch's diff against its base branch.
+description: Use when asked for a pull request title, summary, or description for the current branch.
 ---
 
 Inspect the branch diff before writing.

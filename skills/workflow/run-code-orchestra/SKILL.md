@@ -1,6 +1,6 @@
 ---
 name: run-code-orchestra
-description: Use to coordinate a coding session that needs research, a confirmed plan, implementation, and independent review.
+description: Use when coordinating a coding session that needs research, a confirmed plan, implementation, and independent review.
 ---
 
 # Run code orchestra
