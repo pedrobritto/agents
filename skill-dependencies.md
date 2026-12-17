@@ -11,20 +11,20 @@ _snippets/plan--research-understand → write-plan
 manage-plan → _snippets/plan--read
 _snippets/plan--read → review-code → run-code-orchestra
 _snippets/plan--read → review-plan
-manage-plan → _snippets/plan--address-review
-_snippets/plan--address-review → review-plan
-_snippets/plan--address-review → review-plan-adversarial
-_snippets/plan--read → review-plan-adversarial
+manage-plan → review-plan
 _snippets/git--branch-diff → code-simplify
 _snippets/git--branch-diff → find-tech-debt
 _snippets/git--branch-diff → gen-pr-summary
 _snippets/git--branch-diff → review-code
+_snippets/review--other-provider → review-code
+_snippets/review--other-provider → review-plan
 _snippets/tdd--cycle → write-plan
 _snippets/tdd--cycle → tdd
 review-plan → write-plan
 write-plan → write-plan-small
 write-plan-small → write-plan
 review-plan → review-plan-adversarial
+review-code → review-code-adversarial
 concise-mode → instructions/AGENTS.md
 manage-plan → run-code-orchestra
 code-guidelines → tdd

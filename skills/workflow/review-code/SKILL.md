@@ -15,7 +15,7 @@ A spec works in place of a plan. If there is neither, skip the spec axis and say
 
 ## Dispatch
 
-Run one fresh subagent per axis, in parallel. Give each the diff scope, the absolute path of its checklist, and the brief below. Give the spec reviewer the plan path too.
+Run one fresh reviewer per axis, in parallel, as described in [Reviewers](#reviewers). Give each the diff scope, the absolute path of its checklist, and the brief below. Give the spec reviewer the plan path too.
 
 - **Quality:** `references/quality.md`
 - **Spec:** `references/spec.md`
@@ -29,6 +29,10 @@ Brief:
 > 3. Review the implementation.
 > 4. Return a detailed summary: findings grouped by checklist category, most severe first. Give each a severity (high, medium, low), `file:line`, why it matters, and a suggested fix. Name the categories with no findings.
 
+## Reviewers
+
+{{snippet:review--other-provider}}
+
 ## Report
 
-Return both summaries, one section per axis, without duplicate findings.
+Return both summaries, one section per axis, without duplicate findings. Name the model that reviewed each.
