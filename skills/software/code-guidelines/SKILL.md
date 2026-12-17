@@ -9,18 +9,32 @@ Consider `write-jsdocs` when documenting code.
 
 ## Before writing
 
-- Read the affected code, trace the flow end to end, and search for every caller of functions you change.
-- For bugs: reproduce → add a regression test → fix the root cause. Prefer one shared fix over per-caller patches.
+- Read the scoped/related code, trace the flow end to end, and search for every caller of functions you may change.
+- For bugs: reproduce → add a regression test → fix the root cause. Prefer one upstream fix over per-caller patches.
 
-## Smallest solution
+## Write Minimal Code
 
-Skip unconfirmed/unnecessary needs and name them. Otherwise, stop at the first option that works:
+Before you code: user will likely give you a goal or a plan. If missing, ask the user. This will give you necessary context to start coding.
 
-1. Reuse existing code.
-2. Use the language's standard library.
-3. Use a native feature: date input over a picker library, CSS over JS, DB constraint over app code.
-4. Use an installed dependency. Never add one for what a few lines do.
-5. Write the minimum new code.
+1. Perform a critique review of the request:
+   - If a piece of the request is redundant, seems pointless, adds unnecessary complexity, or shouldn't be needed, state each to the user in a ordered list.
+   - Each claim should be backed with a detailed **why** and a counter-proposal.
+   - The user will decide what to keep and drop and you comply.
+   - If any decisions are changed and a plan exists, plan should be updated.
+
+Then, go through the change ladder, in order. Pick the first step that matches a given implementation.
+
+1. Prefer existing code and patterns:
+   - If service/helper/pattern/abstraction exist, use it the same way surrounding code does.
+2. Prefer platform/framework/standard library:
+   - If it solves the problem and no existing code exists.
+3. Prefer re-using installed dependencies over installing new dependencies.
+   - Exception: if installed dependency has vulnerabilities or complex abstractions/patterns over another dependency, let the user know, but use installed for implementation.
+4. Prefer the least amount of lines possible if code is easily readable:
+   - The shorter fully working + readable solution is the best solution.
+   - If you can delete code as part of solution without changing existing behavior or introducing bugs, do it.
+
+### Principles
 
 - Among equal-size options, choose the one that handles edge cases correctly. Prefer deletion, boring code, and fewer files.
 - Avoid unnecessary states, side effects, branches, concepts, and indirection. No unrequested abstractions: single-implementation interfaces, single-product factories, config for constants, or future scaffolding.
@@ -47,9 +61,10 @@ No `any`, casts, or non-null assertions. Use `unknown`, narrowing, and type guar
 
 ## Commits
 
-- Commit each verified slice or other coherent change as it’s completed.
+- Always commit each verified slice or other coherent change as it’s completed.
+- Default to conventional commits style.
 - For TDD, commit after the tests pass and any refactoring is verified.
 
-## Finish
+## Validation
 
-Run tests, type-check, and lint. Report what changed, why, how to verify, and what was skipped and when to add it. No unrequested prose.
+- Validate your work as you go: run tests, linter, typechecker, anything that gives you quick feedback.
