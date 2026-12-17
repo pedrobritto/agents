@@ -1,10 +1,10 @@
 Run each reviewer on a different provider than yours. If you are a Claude model, use Codex; if you are a Codex model, use Claude. Gemini also works for either, and any of them if you are another model. Use only these models and efforts:
 
-| Provider | Default | Complex reviews |
-| --- | --- | --- |
-| Codex | `gpt-6.2-sol`, low | `gpt-6.3-astra`, low |
-| Claude | `claude-sonnet-5-5`, medium | `claude-opus-5-5`, low |
-| Gemini | highest `-medium` model in `agy models` | same |
+| Provider | Default                               | Complex reviews |
+| --- | ------------------------------------- | --- |
+| Codex | `gpt-6.2-sol`, low                    | `gpt-6.3-astra`, low |
+| Claude | `claude-sonnet-5-5`, high             | `claude-opus-5-5`, low |
+| Gemini | highest `-high` model in `agy models` | same |
 
 Write each prompt to a temporary file outside the repository, then run from the repository root. Reviews can take several minutes: use the background or a long timeout.
 
