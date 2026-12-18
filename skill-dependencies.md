@@ -44,6 +44,7 @@ mastery-teach
 paseo-plugin
 pi-subagents
 pl-guidelines
+read-jira-issue
 tracer-bullet
 worktrees
 write-acceptance-tests
