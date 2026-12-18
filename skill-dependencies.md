@@ -47,6 +47,7 @@ pl-guidelines
 tracer-bullet
 worktrees
 write-acceptance-tests
+write-issue-draft
 write-react
 ```
 
