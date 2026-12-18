@@ -4,6 +4,7 @@
   "description": "My personal collection of skills, tools, configs, etc for agentic workflows.",
   "main": "index.js",
   "scripts": {
+    "deploy": "pnpm copy:all",
     "sync:skills": "node ./scripts/manage-skills.cjs sync",
     "install:skills": "node ./scripts/manage-skills.cjs install",
     "build:skills": "node ./scripts/build-skills.cjs",
