@@ -5,10 +5,10 @@ description: Use when asked to read, fetch, or load the Jira issue.
 
 # Read Jira Issue
 
-0. Use a given Jira issue `<key>`. Otherwise, fallback to current branch name.
-1. Get current branch name with `git branch --show-current`.
-2. Extract the issue key: the first match of `[a-zA-Z0-9]+-[0-9]+` in the branch name (e.g. `feature/ABC-123-login` → `ABC-123`). If there is no match, stop and tell the user.
-3. Fetch the issue and its comments:
+1. If the user gave a Jira issue key, use it and skip to step 4.
+2. Get current branch name with `git branch --show-current`.
+3. Extract the issue key: the first match of `[a-zA-Z0-9]+-[0-9]+` in the branch name (e.g. `feature/ABC-123-login` → `ABC-123`). If there is no match, stop and tell the user.
+4. Uppercase the key (e.g. `abc-123` → `ABC-123`), then fetch the issue and its comments:
 
    ```sh
    orca jira issue <key> --json
@@ -16,4 +16,4 @@ description: Use when asked to read, fetch, or load the Jira issue.
    ```
 
    If a command fails, stop and report its error.
-4. Show a concise summary of your understanding of the issue in chat: key, title, status, what needs to be done, acceptance criteria, and anything relevant from the comments (decisions, changed requirements, open questions).
+5. Show a concise summary of your understanding of the issue in chat: key, title, status, what needs to be done, acceptance criteria, and anything relevant from the comments (decisions, changed requirements, open questions).
