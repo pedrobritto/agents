@@ -39,6 +39,7 @@ paseo-help → paseo
 pi-subagents → council-mode
 
 analyze-pr-comments
+analyze-pr-pipeline
 council-mode
 mastery-teach
 paseo-plugin
